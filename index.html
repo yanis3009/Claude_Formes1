@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constellation → Forme Naturelle</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:       #07071a;
+      --s1:       #0d0d2b;
+      --s2:       #13133a;
+      --accent:   #4a9eff;
+      --gold:     #ffd700;
+      --text:     #e8e8f0;
+      --muted:    #7878a0;
+      --border:   rgba(255,255,255,0.08);
+      --radius:   12px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    /* ── MODAL ───────────────────────────────── */
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.82);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 900;
+      transition: opacity 0.25s;
+    }
+    .overlay.hidden { display: none; }
+
+    .modal {
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      width: min(440px, 92vw);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+    }
+    .modal h2 { font-size: 1.25rem; margin-bottom: 8px; }
+    .modal p  { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* ── BUTTONS ─────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 18px; border: none; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 500; cursor: pointer;
+      transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary   { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #3a8ef5; box-shadow: 0 0 16px rgba(74,158,255,0.35); }
+    .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+
+    /* ── INPUT ───────────────────────────────── */
+    .field {
+      width: 100%; background: var(--s2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 11px 14px; color: var(--text);
+      font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+      margin-bottom: 16px;
+    }
+    .field:focus { border-color: var(--accent); }
+    .field.error  { border-color: #ff6b6b; }
+
+    /* ── LAYOUT ──────────────────────────────── */
+    #app {
+      display: flex; flex-direction: column; height: 100vh;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 18px;
+      background: var(--s1);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      z-index: 10;
+    }
+    .topbar-title {
+      font-size: 0.95rem; font-weight: 600; letter-spacing: 0.4px;
+    }
+    .pill {
+      font-size: 0.8rem; color: var(--muted);
+      background: var(--s2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 3px 12px;
+    }
+    .pill b { color: var(--accent); }
+    .spacer { flex: 1; }
+
+    /* CANVAS WRAPPER */
+    .canvas-wrap {
+      position: relative; flex: 1; overflow: hidden;
+    }
+
+    #cvs {
+      display: block;
+      width: 100%; height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* HINT */
+    .hint {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      font-size: 0.75rem; color: var(--muted);
+      background: rgba(13,13,43,0.82); border: 1px solid var(--border);
+      border-radius: 20px; padding: 5px 14px;
+      white-space: nowrap; pointer-events: none;
+      transition: opacity 0.3s;
+      max-width: 90vw; text-align: center;
+    }
+    .hint.fade { opacity: 0; }
+
+    /* LOADING OVERLAY ON CANVAS */
+    .loading-veil {
+      position: absolute; inset: 0;
+      background: rgba(7,7,26,0.75);
+      backdrop-filter: blur(3px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+    }
+    .loading-veil.hidden { display: none; }
+    .loading-veil p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── SPINNER ─────────────────────────────── */
+    .spin-ring {
+      width: 40px; height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── RESULTS PANEL ───────────────────────── */
+    .results-panel {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 16px 18px 18px;
+      max-height: 68vh;
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+    }
+    .results-panel.visible { transform: translateY(0); }
+
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .panel-title {
+      font-size: 0.72rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 1.2px;
+    }
+
+    /* CARDS */
+    .cards-row {
+      display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .card {
+      flex: 1; min-width: 140px;
+      background: var(--s1); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.18s, box-shadow 0.2s;
+      animation: fadeUp 0.3s both;
+    }
+    .card:nth-child(2) { animation-delay: 0.07s; }
+    .card:nth-child(3) { animation-delay: 0.14s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(74,158,255,0.15);
+    }
+    .card.active {
+      border-color: var(--gold);
+      background: rgba(255,215,0,0.04);
+      box-shadow: 0 0 20px rgba(255,215,0,0.1);
+    }
+    .card-emoji  { font-size: 1.8rem; margin-bottom: 7px; line-height: 1; }
+    .card-name   { font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+    .card-desc   { font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
+
+    /* SPLIT PANEL */
+    .split {
+      display: flex; gap: 14px;
+    }
+    .split-l, .split-r {
+      flex: 1;
+      background: var(--s1); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px;
+    }
+    .split-l {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      min-height: 160px;
+    }
+    .mini-svg {
+      width: 100%; max-width: 260px;
+      border-radius: 8px; display: block;
+    }
+    .split-r {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    /* IMAGE BOX */
+    .img-box {
+      position: relative;
+      border-radius: 8px; overflow: hidden;
+      background: var(--s2);
+      aspect-ratio: 3/2;
+    }
+    .img-box img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .img-box img.ready { opacity: 1; }
+    .img-spinner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.3s;
+    }
+    .img-spinner.hidden { opacity: 0; pointer-events: none; }
+
+    details.prompt-box summary {
+      font-size: 0.73rem; color: var(--muted); cursor: pointer;
+      user-select: none; list-style: none;
+      display: flex; align-items: center; gap: 5px;
+    }
+    details.prompt-box summary::before {
+      content: '▶'; font-size: 0.6rem; transition: transform 0.2s;
+    }
+    details[open].prompt-box summary::before { transform: rotate(90deg); }
+    .prompt-text {
+      margin-top: 7px; font-size: 0.72rem; color: var(--muted);
+      line-height: 1.5; font-style: italic;
+      background: var(--s2); border-radius: 6px; padding: 8px 10px;
+    }
+
+    /* CHANGE KEY BUTTON */
+    .corner-key {
+      position: fixed; bottom: 14px; right: 14px;
+      z-index: 50; font-size: 0.75rem;
+    }
+
+    /* SCROLLBAR */
+    .results-panel::-webkit-scrollbar { width: 5px; }
+    .results-panel::-webkit-scrollbar-track { background: transparent; }
+    .results-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 580px) {
+      .cards-row { flex-direction: column; }
+      .split      { flex-direction: column; }
+      .topbar-title { font-size: 0.85rem; }
+      .results-panel { max-height: 75vh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── API KEY MODAL ──────────────────────────────────────── -->
+<div class="overlay" id="apiOverlay">
+  <div class="modal">
+    <h2>🔑 Clé API Anthropic</h2>
+    <p>Entrez votre clé API Anthropic pour analyser les constellations et détecter les formes naturelles correspondantes. Elle sera stockée localement dans votre navigateur.</p>
+    <input class="field" type="password" id="apiInput" placeholder="sk-ant-api03-..." autocomplete="off" spellcheck="false" />
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="saveKeyBtn">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── APP ───────────────────────────────────────────────── -->
+<div id="app">
+
+  <div class="topbar">
+    <span class="topbar-title">✦ Constellation → Forme Naturelle</span>
+    <div class="pill">Points : <b id="ptCount">0</b> / 10</div>
+    <div class="pill" id="linkPill" style="display:none">Liens : <b id="lkCount">0</b></div>
+    <div class="spacer"></div>
+    <button class="btn btn-ghost btn-sm" id="resetBtn">Réinitialiser</button>
+    <button class="btn btn-primary btn-sm" id="validateBtn" disabled>Valider la constellation</button>
+  </div>
+
+  <div class="canvas-wrap" id="wrap">
+    <canvas id="cvs"></canvas>
+
+    <div class="hint" id="hint">Cliquez pour créer des étoiles · min 5, max 10</div>
+
+    <div class="loading-veil hidden" id="loadVeil">
+      <div class="spin-ring"></div>
+      <p id="loadMsg">Analyse en cours…</p>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-panel" id="results">
+      <div class="panel-header">
+        <span class="panel-title">Formes naturelles détectées</span>
+        <button class="btn btn-ghost btn-sm" id="closeResults">↓ Fermer</button>
+      </div>
+      <div class="cards-row" id="cardsRow"></div>
+      <div class="split" id="splitPanel">
+        <div class="split-l" id="splitL">
+          <div class="panel-title" style="margin-bottom:10px">Votre constellation</div>
+          <svg id="miniSvg" class="mini-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="split-r" id="splitR">
+          <div class="panel-title">Forme naturelle</div>
+          <div class="img-box" id="imgBox">
+            <div class="img-spinner" id="imgSpinner"><div class="spin-ring"></div></div>
+            <img id="genImg" alt="Forme naturelle" />
+          </div>
+          <details class="prompt-box" id="promptBox">
+            <summary>Voir le prompt utilisé</summary>
+            <p class="prompt-text" id="promptTxt"></p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="btn btn-ghost btn-sm corner-key" id="changeKeyBtn">🔑 Changer la clé</button>
+
+<!-- ── SCRIPT ─────────────────────────────────────────────── -->
+<script>
+'use strict';
+
+// ─── CONFIG ──────────────────────────────────────────────────
+const MAX_PTS   = 10;
+const MIN_PTS   = 5;
+const PT_RADIUS = 7;
+const HIT_R     = 15;
+
+// ─── STATE ───────────────────────────────────────────────────
+const S = {
+  pts:      [],   // {x, y}
+  links:    [],   // {a, b}  indices
+  sel:      -1,   // selected point index
+  stars:    [],
+  results:  null,
+  activeCd: 0,
+};
+
+// ─── ELEMENTS ────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const cvs         = $('cvs');
+const ctx         = cvs.getContext('2d');
+const wrap        = $('wrap');
+const apiOverlay  = $('apiOverlay');
+const apiInput    = $('apiInput');
+const saveKeyBtn  = $('saveKeyBtn');
+const resetBtn    = $('resetBtn');
+const validateBtn = $('validateBtn');
+const ptCountEl   = $('ptCount');
+const lkCountEl   = $('lkCount');
+const linkPill    = $('linkPill');
+const hintEl      = $('hint');
+const loadVeil    = $('loadVeil');
+const loadMsg     = $('loadMsg');
+const resultsEl   = $('results');
+const cardsRow    = $('cardsRow');
+const miniSvg     = $('miniSvg');
+const imgBox      = $('imgBox');
+const imgSpinner  = $('imgSpinner');
+const genImg      = $('genImg');
+const promptTxt   = $('promptTxt');
+const changeKeyBtn= $('changeKeyBtn');
+const closeResults= $('closeResults');
+
+// ─── API KEY ─────────────────────────────────────────────────
+const getKey  = () => localStorage.getItem('ant_api_key') || '';
+const setKey  = k  => localStorage.setItem('ant_api_key', k);
+
+function initKey() {
+  if (!getKey()) { apiOverlay.classList.remove('hidden'); }
+}
+
+saveKeyBtn.addEventListener('click', () => {
+  const v = apiInput.value.trim();
+  if (!v) { apiInput.classList.add('error'); return; }
+  apiInput.classList.remove('error');
+  setKey(v);
+  apiOverlay.classList.add('hidden');
+});
+apiInput.addEventListener('keydown', e => { if (e.key === 'Enter') saveKeyBtn.click(); });
+changeKeyBtn.addEventListener('click', () => {
+  apiInput.value = getKey();
+  apiOverlay.classList.remove('hidden');
+});
+
+// ─── CANVAS RESIZE ───────────────────────────────────────────
+function resizeCvs() {
+  const r = wrap.getBoundingClientRect();
+  cvs.width  = r.width  * devicePixelRatio;
+  cvs.height = r.height * devicePixelRatio;
+  cvs.style.width  = r.width  + 'px';
+  cvs.style.height = r.height + 'px';
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  genStars(r.width, r.height);
+  draw();
+}
+
+function cssW() { return parseFloat(cvs.style.width)  || cvs.width  / devicePixelRatio; }
+function cssH() { return parseFloat(cvs.style.height) || cvs.height / devicePixelRatio; }
+
+// ─── STARS ───────────────────────────────────────────────────
+function genStars(w, h) {
+  S.stars = [];
+  const n = Math.floor((w * h) / 2800);
+  for (let i = 0; i < n; i++) {
+    S.stars.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.1 + 0.2,
+      a: Math.random() * 0.55 + 0.15,
+      da: (Math.random() - 0.5) * 0.004,
+    });
+  }
+}
+
+// ─── DRAW ─────────────────────────────────────────────────────
+function draw() {
+  const W = cssW(), H = cssH();
+  ctx.clearRect(0, 0, W, H);
+
+  // bg
+  ctx.fillStyle = '#07071a';
+  ctx.fillRect(0, 0, W, H);
+
+  // stars
+  for (const s of S.stars) {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${s.a.toFixed(2)})`;
+    ctx.fill();
+  }
+
+  // links
+  for (const l of S.links) {
+    const a = S.pts[l.a], b = S.pts[l.b];
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = 'rgba(74,158,255,0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  // preview line from selected to mouse (stored in S.mouse)
+  if (S.sel !== -1 && S.mouse) {
+    const p = S.pts[S.sel];
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(S.mouse.x, S.mouse.y);
+    ctx.strokeStyle = 'rgba(74,158,255,0.2)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 6]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // points
+  for (let i = 0; i < S.pts.length; i++) {
+    const p = S.pts[i];
+    const isSel = i === S.sel;
+    const col   = isSel ? '#ffd700' : '#ffffff';
+    const halo  = isSel ? 22 : 16;
+
+    // halo gradient
+    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, halo);
+    g.addColorStop(0, isSel ? 'rgba(255,215,0,0.35)' : 'rgba(150,180,255,0.25)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, halo, 0, Math.PI * 2);
+    ctx.fillStyle = g;
+    ctx.fill();
+
+    // core
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, PT_RADIUS, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.shadowBlur = isSel ? 12 : 6;
+    ctx.shadowColor = col;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // inner highlight
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, PT_RADIUS * 0.42, 0, Math.PI * 2);
+    ctx.fillStyle = isSel ? 'rgba(255,255,200,0.9)' : 'rgba(210,230,255,0.85)';
+    ctx.fill();
+  }
+}
+
+// ─── TWINKLE LOOP ────────────────────────────────────────────
+let tick = 0;
+(function loop() {
+  requestAnimationFrame(loop);
+  tick++;
+  if (tick % 4 === 0) {
+    for (const s of S.stars) {
+      s.a += s.da;
+      if (s.a > 0.75 || s.a < 0.1) s.da *= -1;
+    }
+    draw();
+  }
+})();
+
+// ─── HIT TEST ────────────────────────────────────────────────
+function findPt(x, y) {
+  for (let i = S.pts.length - 1; i >= 0; i--) {
+    const p = S.pts[i];
+    if (Math.hypot(p.x - x, p.y - y) <= HIT_R) return i;
+  }
+  return -1;
+}
+function linkExists(a, b) {
+  return S.links.some(l => (l.a===a&&l.b===b)||(l.a===b&&l.b===a));
+}
+
+// ─── CANVAS INTERACTION ──────────────────────────────────────
+function getXY(e) {
+  const r = cvs.getBoundingClientRect();
+  const src = e.touches ? e.touches[0] : (e.changedTouches ? e.changedTouches[0] : e);
+  return { x: src.clientX - r.left, y: src.clientY - r.top };
+}
+
+cvs.addEventListener('pointermove', e => {
+  const {x, y} = getXY(e);
+  S.mouse = {x, y};
+  const hit = findPt(x, y);
+  cvs.style.cursor = hit !== -1 ? 'pointer' : 'crosshair';
+});
+
+cvs.addEventListener('pointerleave', () => { S.mouse = null; });
+
+cvs.addEventListener('pointerdown', e => {
+  // prevent default to avoid ghost click on mobile
+  if (e.pointerType !== 'mouse') e.preventDefault();
+});
+
+cvs.addEventListener('click', handleClick);
+cvs.addEventListener('touchend', e => {
+  e.preventDefault();
+  const t = e.changedTouches[0];
+  handleClick({ clientX: t.clientX, clientY: t.clientY, _touch: true });
+}, { passive: false });
+
+function handleClick(e) {
+  const {x, y} = getXY(e);
+  const hit = findPt(x, y);
+
+  if (hit !== -1) {
+    // clicked existing point
+    if (S.sel === -1) {
+      S.sel = hit;                             // select
+    } else if (S.sel === hit) {
+      S.sel = -1;                              // deselect
+    } else {
+      if (!linkExists(S.sel, hit)) S.links.push({a: S.sel, b: hit});
+      S.sel = hit;                             // move selection
+    }
+  } else {
+    // clicked empty space
+    if (S.pts.length >= MAX_PTS) { S.sel = -1; refresh(); draw(); return; }
+    const ni = S.pts.length;
+    S.pts.push({x, y});
+    if (S.sel !== -1) S.links.push({a: S.sel, b: ni});
+    S.sel = ni;
+  }
+
+  refresh();
+  draw();
+}
+
+// ─── UI REFRESH ──────────────────────────────────────────────
+const HINTS = [
+  'Cliquez pour créer des étoiles · min 5, max 10',
+  'Point sélectionné · cliquez sur l\'espace vide pour ajouter un point lié',
+  'Point sélectionné · cliquez sur un autre point pour le relier',
+  'Maximum 10 points atteint · sélectionnez un point ou validez',
+];
+function refresh() {
+  const n = S.pts.length;
+  ptCountEl.textContent = n;
+  lkCountEl.textContent = S.links.length;
+  linkPill.style.display = S.links.length ? '' : 'none';
+  validateBtn.disabled = n < MIN_PTS;
+
+  if (n === 0)             hintEl.textContent = HINTS[0];
+  else if (n >= MAX_PTS)   hintEl.textContent = HINTS[3];
+  else if (S.sel !== -1)   hintEl.textContent = HINTS[1];
+  else                     hintEl.textContent = HINTS[0];
+}
+
+// ─── RESET ───────────────────────────────────────────────────
+resetBtn.addEventListener('click', () => {
+  S.pts = []; S.links = []; S.sel = -1; S.results = null;
+  resultsEl.classList.remove('visible');
+  hintEl.classList.remove('fade');
+  refresh(); draw();
+});
+
+closeResults.addEventListener('click', () => {
+  resultsEl.classList.remove('visible');
+  hintEl.classList.remove('fade');
+});
+
+// ─── SHAPE DETECTION ─────────────────────────────────────────
+function analyzeShape() {
+  const pts = S.pts, lnks = S.links, n = pts.length;
+
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const rX = maxX - minX || 1, rY = maxY - minY || 1;
+
+  const normalized = pts.map(p => ({
+    x: +((p.x - minX) / rX).toFixed(3),
+    y: +((p.y - minY) / rY).toFixed(3),
+  }));
+
+  const degrees = pts.map((_, i) => lnks.filter(l => l.a===i||l.b===i).length);
+
+  const cx = xs.reduce((a,b)=>a+b,0)/n;
+  const cy = ys.reduce((a,b)=>a+b,0)/n;
+  const dists = pts.map(p => Math.hypot(p.x-cx, p.y-cy));
+  const avgD  = dists.reduce((a,b)=>a+b,0)/n;
+  const cvD   = avgD > 0 ? Math.sqrt(dists.reduce((s,d)=>s+(d-avgD)**2,0)/n) / avgD : 1;
+
+  const aspect = Math.max(rX,rY) / (Math.min(rX,rY)+1);
+  const maxDeg = Math.max(...degrees);
+
+  let shape;
+  if (cvD < 0.28 && n >= 5)              shape = 'circulaire';
+  else if (aspect > 4.0)                  shape = 'linéaire';
+  else if (maxDeg >= 3)                   shape = 'ramifiée';
+  else if (rX*rY < cssW()*cssH()*0.07)   shape = 'compacte';
+  else                                     shape = 'étalée';
+
+  return {
+    n,
+    normalized,
+    extentH: +((maxX-minX)/cssW()).toFixed(3),
+    extentV: +((maxY-minY)/cssH()).toFixed(3),
+    degrees,
+    shape,
+    links: lnks.map(l=>({a:l.a,b:l.b})),
+  };
+}
+
+// ─── ANTHROPIC API ───────────────────────────────────────────
+async function callClaude(analysis) {
+  const key = getKey();
+  if (!key) throw new Error('Clé API manquante');
+
+  const userMsg =
+    `Constellation de ${analysis.n} points, forme globale : ${analysis.shape}.\n` +
+    `Coordonnées normalisées : ${JSON.stringify(analysis.normalized)}\n` +
+    `Étendue H=${analysis.extentH} V=${analysis.extentV}\n` +
+    `Degrés des nœuds : ${JSON.stringify(analysis.degrees)}\n` +
+    `Liens : ${JSON.stringify(analysis.links)}\n\n` +
+    `Propose 3 formes naturelles qui ressemblent à cette structure.`;
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type':  'application/json',
+      'x-api-key':     key,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-calls': 'true',
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1200,
+      system: `Tu es un expert en formes naturelles. Analyse la structure d'une constellation de points et propose 3 formes de la nature qui lui ressemblent. Réponds UNIQUEMENT en JSON valide sans backticks, tableau de 3 objets avec les champs : name (nom français), emoji, description (1 phrase sur la ressemblance structurelle), imagePrompt (prompt détaillé en anglais pour générer une image réaliste via Flux/DALL-E, qui décrit la forme naturelle ET intègre explicitement la disposition spatiale des nœuds de la constellation).`,
+      messages: [{ role: 'user', content: userMsg }],
+    }),
+  });
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err?.error?.message || `HTTP ${res.status}`);
+  }
+
+  const data = await res.json();
+  const raw  = data.content[0].text.trim();
+  try {
+    return JSON.parse(raw);
+  } catch {
+    const m = raw.match(/\[[\s\S]*\]/);
+    if (m) return JSON.parse(m[0]);
+    throw new Error('Réponse JSON invalide');
+  }
+}
+
+// ─── MINI SVG ────────────────────────────────────────────────
+function buildMiniSvg() {
+  const W = 300, H = 200, pad = 20;
+  const pts = S.pts;
+
+  const xs = pts.map(p=>p.x), ys = pts.map(p=>p.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const rX = maxX-minX||1, rY = maxY-minY||1;
+  const sc  = Math.min((W-pad*2)/rX, (H-pad*2)/rY);
+  const offX = pad + ((W-pad*2) - rX*sc)/2;
+  const offY = pad + ((H-pad*2) - rY*sc)/2;
+
+  const tx = p => offX + (p.x-minX)*sc;
+  const ty = p => offY + (p.y-minY)*sc;
+
+  // mini stars
+  let stars = '';
+  for (let i = 0; i < 60; i++) {
+    const sx = Math.random()*W, sy = Math.random()*H;
+    const sr = Math.random()*0.8+0.2;
+    const sa = (Math.random()*0.4+0.15).toFixed(2);
+    stars += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${sr}" fill="rgba(255,255,255,${sa})"/>`;
+  }
+
+  let links = '';
+  for (const l of S.links) {
+    const a = pts[l.a], b = pts[l.b];
+    links += `<line x1="${tx(a).toFixed(1)}" y1="${ty(a).toFixed(1)}" x2="${tx(b).toFixed(1)}" y2="${ty(b).toFixed(1)}" stroke="rgba(74,158,255,0.6)" stroke-width="1.5"/>`;
+  }
+
+  let points = '';
+  for (const p of pts) {
+    const px = tx(p).toFixed(1), py = ty(p).toFixed(1);
+    points += `<circle cx="${px}" cy="${py}" r="5" fill="white" filter="url(#sg)"/>`;
+    points += `<circle cx="${px}" cy="${py}" r="2.5" fill="rgba(210,230,255,0.9)"/>`;
+  }
+
+  miniSvg.innerHTML = `
+    <defs>
+      <filter id="sg" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="2.5" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <rect width="300" height="200" fill="#07071a" rx="8"/>
+    ${stars}${links}${points}
+  `;
+}
+
+// ─── IMAGE GENERATION ────────────────────────────────────────
+function loadGenImage(prompt) {
+  const seed = Math.floor(Math.random() * 999999);
+  const url  = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=512&model=flux&nologo=true&seed=${seed}`;
+
+  genImg.classList.remove('ready');
+  imgSpinner.classList.remove('hidden');
+  promptTxt.textContent = prompt;
+
+  genImg.onload = () => {
+    imgSpinner.classList.add('hidden');
+    genImg.classList.add('ready');
+  };
+  genImg.onerror = () => {
+    imgSpinner.classList.add('hidden');
+    genImg.alt = '⚠ Erreur de chargement';
+    genImg.classList.add('ready');
+  };
+  genImg.src = url;
+}
+
+// ─── DISPLAY RESULTS ─────────────────────────────────────────
+function showResults(data) {
+  S.results = data; S.activeCd = 0;
+  cardsRow.innerHTML = '';
+
+  data.forEach((r, i) => {
+    const el = document.createElement('div');
+    el.className = 'card' + (i === 0 ? ' active' : '');
+    el.innerHTML = `<div class="card-emoji">${r.emoji}</div><div class="card-name">${r.name}</div><div class="card-desc">${r.description}</div>`;
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      S.activeCd = i;
+      loadGenImage(data[i].imagePrompt);
+    });
+    cardsRow.appendChild(el);
+  });
+
+  buildMiniSvg();
+  resultsEl.classList.add('visible');
+  hintEl.classList.add('fade');
+  loadGenImage(data[0].imagePrompt);
+}
+
+// ─── VALIDATE ────────────────────────────────────────────────
+validateBtn.addEventListener('click', async () => {
+  if (S.pts.length < MIN_PTS) return;
+  const key = getKey();
+  if (!key) { apiOverlay.classList.remove('hidden'); return; }
+
+  loadVeil.classList.remove('hidden');
+  loadMsg.textContent = 'Analyse de la constellation…';
+  validateBtn.disabled = true;
+
+  try {
+    const analysis = analyzeShape();
+    loadMsg.textContent = 'Consultation de l\'IA…';
+    const results = await callClaude(analysis);
+    showResults(results);
+  } catch (err) {
+    console.error(err);
+    alert(`Erreur : ${err.message}`);
+  } finally {
+    loadVeil.classList.add('hidden');
+    validateBtn.disabled = S.pts.length < MIN_PTS;
+  }
+});
+
+// ─── INIT ─────────────────────────────────────────────────────
+window.addEventListener('resize', resizeCvs);
+initKey();
+resizeCvs();
+refresh();
+</script>
+</body>
+</html>
