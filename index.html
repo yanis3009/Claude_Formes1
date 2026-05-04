@@ -3,846 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Constellation → Forme Naturelle</title>
+  <title>Quiz Permis de Conduire</title>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg:       #07071a;
-      --s1:       #0d0d2b;
-      --s2:       #13133a;
-      --accent:   #4a9eff;
-      --gold:     #ffd700;
-      --text:     #e8e8f0;
-      --muted:    #7878a0;
-      --border:   rgba(255,255,255,0.08);
-      --radius:   12px;
+      --bg:      #07071a;
+      --s1:      #0d0d2b;
+      --s2:      #13133a;
+      --accent:  #4a9eff;
+      --green:   #22c55e;
+      --red:     #ef4444;
+      --gold:    #ffd700;
+      --text:    #e8e8f0;
+      --muted:   #7878a0;
+      --border:  rgba(255,255,255,0.08);
+      --radius:  14px;
     }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    #stars-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
       overflow: hidden;
     }
-
-    /* ── MODAL ───────────────────────────────── */
-    .overlay {
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.82);
-      backdrop-filter: blur(6px);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 900;
-      transition: opacity 0.25s;
+    .star {
+      position: absolute; border-radius: 50%; background: white;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
     }
-    .overlay.hidden { display: none; }
+    @keyframes twinkle {
+      0%, 100% { opacity: var(--lo, 0.15); }
+      50%       { opacity: var(--hi, 0.6); }
+    }
 
-    .modal {
+    .container {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 720px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .header h1 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+    .header p { color: var(--muted); font-size: 0.9rem; }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .start-card {
       background: var(--s1);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 32px 28px;
-      width: min(440px, 92vw);
-      box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
     }
-    .modal h2 { font-size: 1.25rem; margin-bottom: 8px; }
-    .modal p  { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .start-icon { font-size: 4rem; margin-bottom: 16px; }
+    .start-card h2 { font-size: 1.5rem; margin-bottom: 12px; }
+    .start-card p { color: var(--muted); line-height: 1.7; margin-bottom: 28px; font-size: 0.95rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 32px; }
+    .badge { background: var(--s2); border: 1px solid var(--border); border-radius: 20px; padding: 6px 16px; font-size: 0.82rem; color: var(--muted); }
+    .badge b { color: var(--accent); }
 
-    /* ── BUTTONS ─────────────────────────────── */
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 9px 18px; border: none; border-radius: 8px;
-      font-size: 0.875rem; font-weight: 500; cursor: pointer;
-      transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
-      white-space: nowrap;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary   { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: #3a8ef5; box-shadow: 0 0 16px rgba(74,158,255,0.35); }
-    .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
-    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .progress-wrap { margin-bottom: 20px; }
+    .progress-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.82rem; }
+    .progress-info .q-num { color: var(--accent); font-weight: 600; }
+    .progress-info .score-live { color: var(--muted); }
+    .progress-bar-bg { height: 6px; background: var(--s2); border-radius: 3px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #a78bfa); border-radius: 3px; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); }
 
-    /* ── INPUT ───────────────────────────────── */
-    .field {
-      width: 100%; background: var(--s2); border: 1px solid var(--border);
-      border-radius: 8px; padding: 11px 14px; color: var(--text);
-      font-size: 0.9rem; outline: none; transition: border-color 0.2s;
-      margin-bottom: 16px;
-    }
-    .field:focus { border-color: var(--accent); }
-    .field.error  { border-color: #ff6b6b; }
+    .cat-badge { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-bottom: 14px; }
+    .cat-qser { background: rgba(74,158,255,0.15); color: var(--accent); border: 1px solid rgba(74,158,255,0.3); }
+    .cat-secours { background: rgba(34,197,94,0.12); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+    .cat-vehicule { background: rgba(255,215,0,0.1); color: var(--gold); border: 1px solid rgba(255,215,0,0.2); }
 
-    /* ── LAYOUT ──────────────────────────────── */
-    #app {
-      display: flex; flex-direction: column; height: 100vh;
-    }
+    .q-card { background: var(--s1); border: 1px solid var(--border); border-radius: 20px; padding: 28px 28px 24px; margin-bottom: 16px; animation: slideIn 0.3s cubic-bezier(0.4,0,0.2,1); }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .q-text { font-size: clamp(1rem, 2.5vw, 1.15rem); font-weight: 500; line-height: 1.55; margin-bottom: 22px; }
 
-    /* TOP BAR */
-    .topbar {
-      display: flex; align-items: center; gap: 10px;
-      padding: 10px 18px;
-      background: var(--s1);
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-      flex-wrap: wrap;
-      z-index: 10;
-    }
-    .topbar-title {
-      font-size: 0.95rem; font-weight: 600; letter-spacing: 0.4px;
-    }
-    .pill {
-      font-size: 0.8rem; color: var(--muted);
-      background: var(--s2); border: 1px solid var(--border);
-      border-radius: 20px; padding: 3px 12px;
-    }
-    .pill b { color: var(--accent); }
-    .spacer { flex: 1; }
+    .choices { display: flex; flex-direction: column; gap: 10px; }
+    .choice { display: flex; align-items: flex-start; gap: 14px; background: var(--s2); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.12s; user-select: none; }
+    .choice:hover:not(.locked) { border-color: var(--accent); background: rgba(74,158,255,0.06); transform: translateX(3px); }
+    .choice.locked { cursor: default; }
+    .choice-letter { flex-shrink: 0; width: 28px; height: 28px; background: var(--s1); border: 1.5px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: var(--muted); transition: all 0.2s; }
+    .choice-text { font-size: 0.95rem; line-height: 1.45; padding-top: 3px; }
 
-    /* CANVAS WRAPPER */
-    .canvas-wrap {
-      position: relative; flex: 1; overflow: hidden;
-    }
+    .choice.correct { border-color: var(--green); background: rgba(34,197,94,0.08); }
+    .choice.correct .choice-letter { background: var(--green); border-color: var(--green); color: #fff; }
+    .choice.wrong { border-color: var(--red); background: rgba(239,68,68,0.07); }
+    .choice.wrong .choice-letter { background: var(--red); border-color: var(--red); color: #fff; }
 
-    #cvs {
-      display: block;
-      width: 100%; height: 100%;
-      cursor: crosshair;
-      touch-action: none;
-    }
+    .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-size: 0.9rem; line-height: 1.5; display: none; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    .feedback.show { display: flex; gap: 10px; align-items: flex-start; }
+    .feedback.ok { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); color: #86efac; }
+    .feedback.ko { background: rgba(239,68,68,0.09); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
+    .feedback-icon { font-size: 1.1rem; flex-shrink: 0; line-height: 1.4; }
+    .feedback-body strong { display: block; margin-bottom: 3px; }
 
-    /* HINT */
-    .hint {
-      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
-      font-size: 0.75rem; color: var(--muted);
-      background: rgba(13,13,43,0.82); border: 1px solid var(--border);
-      border-radius: 20px; padding: 5px 14px;
-      white-space: nowrap; pointer-events: none;
-      transition: opacity 0.3s;
-      max-width: 90vw; text-align: center;
-    }
-    .hint.fade { opacity: 0; }
+    .btn-next { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--accent), #6366f1); color: #fff; font-size: 1rem; font-weight: 600; border: none; border-radius: 12px; cursor: pointer; transition: opacity 0.15s, transform 0.12s, box-shadow 0.15s; box-shadow: 0 4px 20px rgba(74,158,255,0.25); display: none; margin-top: 16px; }
+    .btn-next.show { display: block; }
+    .btn-next:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-next:active { transform: translateY(0); }
 
-    /* LOADING OVERLAY ON CANVAS */
-    .loading-veil {
-      position: absolute; inset: 0;
-      background: rgba(7,7,26,0.75);
-      backdrop-filter: blur(3px);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 14px;
-    }
-    .loading-veil.hidden { display: none; }
-    .loading-veil p { font-size: 0.85rem; color: var(--muted); }
+    .btn-primary { padding: 14px 32px; background: linear-gradient(135deg, var(--accent), #6366f1); color: #fff; font-size: 1rem; font-weight: 600; border: none; border-radius: 12px; cursor: pointer; transition: opacity 0.15s, transform 0.12s; box-shadow: 0 4px 20px rgba(74,158,255,0.25); }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
 
-    /* ── SPINNER ─────────────────────────────── */
-    .spin-ring {
-      width: 40px; height: 40px;
-      border: 3px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .result-card { background: var(--s1); border: 1px solid var(--border); border-radius: 20px; padding: 40px 32px; text-align: center; animation: slideIn 0.4s cubic-bezier(0.4,0,0.2,1); }
+    .result-score-ring { width: 140px; height: 140px; margin: 0 auto 24px; position: relative; }
+    .result-score-ring svg { transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--s2); stroke-width: 10; }
+    .ring-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(0.4,0,0.2,1); }
+    .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-num { font-size: 2rem; font-weight: 800; }
+    .ring-sub { font-size: 0.78rem; color: var(--muted); }
+    .result-grade { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+    .result-msg { color: var(--muted); font-size: 0.92rem; margin-bottom: 28px; line-height: 1.6; }
+    .result-stats { display: flex; gap: 12px; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
+    .stat-box { background: var(--s2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 20px; min-width: 100px; }
+    .stat-num { font-size: 1.5rem; font-weight: 700; }
+    .stat-num.green { color: var(--green); }
+    .stat-num.red { color: var(--red); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
 
-    /* ── RESULTS PANEL ───────────────────────── */
-    .results-panel {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      padding: 16px 18px 18px;
-      max-height: 68vh;
-      overflow-y: auto;
-      transform: translateY(100%);
-      transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
-    }
-    .results-panel.visible { transform: translateY(0); }
+    .review-toggle { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 10px; padding: 10px 20px; cursor: pointer; font-size: 0.85rem; margin-bottom: 20px; transition: border-color 0.15s, color 0.15s; }
+    .review-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .review-list { display: none; text-align: left; margin-bottom: 24px; }
+    .review-list.open { display: block; }
+    .review-item { border-left: 3px solid var(--border); padding: 10px 14px; margin-bottom: 10px; border-radius: 0 8px 8px 0; font-size: 0.85rem; line-height: 1.5; }
+    .review-item.ok { border-color: var(--green); background: rgba(34,197,94,0.05); }
+    .review-item.ko { border-color: var(--red); background: rgba(239,68,68,0.05); }
+    .review-item .ri-q { color: var(--text); margin-bottom: 4px; }
+    .review-item .ri-a { color: var(--muted); font-size: 0.8rem; }
+    .review-item .ri-a span { color: var(--green); font-weight: 600; }
 
-    .panel-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .panel-title {
-      font-size: 0.72rem; color: var(--muted);
-      text-transform: uppercase; letter-spacing: 1.2px;
-    }
-
-    /* CARDS */
-    .cards-row {
-      display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
-    }
-    .card {
-      flex: 1; min-width: 140px;
-      background: var(--s1); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px;
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.18s, box-shadow 0.2s;
-      animation: fadeUp 0.3s both;
-    }
-    .card:nth-child(2) { animation-delay: 0.07s; }
-    .card:nth-child(3) { animation-delay: 0.14s; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(74,158,255,0.15);
-    }
-    .card.active {
-      border-color: var(--gold);
-      background: rgba(255,215,0,0.04);
-      box-shadow: 0 0 20px rgba(255,215,0,0.1);
-    }
-    .card-emoji  { font-size: 1.8rem; margin-bottom: 7px; line-height: 1; }
-    .card-name   { font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
-    .card-desc   { font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
-
-    /* SPLIT PANEL */
-    .split {
-      display: flex; gap: 14px;
-    }
-    .split-l, .split-r {
-      flex: 1;
-      background: var(--s1); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px;
-    }
-    .split-l {
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      min-height: 160px;
-    }
-    .mini-svg {
-      width: 100%; max-width: 260px;
-      border-radius: 8px; display: block;
-    }
-    .split-r {
-      display: flex; flex-direction: column; gap: 10px;
-    }
-
-    /* IMAGE BOX */
-    .img-box {
-      position: relative;
-      border-radius: 8px; overflow: hidden;
-      background: var(--s2);
-      aspect-ratio: 3/2;
-    }
-    .img-box img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-      opacity: 0;
-      transition: opacity 0.4s;
-    }
-    .img-box img.ready { opacity: 1; }
-    .img-spinner {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      transition: opacity 0.3s;
-    }
-    .img-spinner.hidden { opacity: 0; pointer-events: none; }
-
-    details.prompt-box summary {
-      font-size: 0.73rem; color: var(--muted); cursor: pointer;
-      user-select: none; list-style: none;
-      display: flex; align-items: center; gap: 5px;
-    }
-    details.prompt-box summary::before {
-      content: '▶'; font-size: 0.6rem; transition: transform 0.2s;
-    }
-    details[open].prompt-box summary::before { transform: rotate(90deg); }
-    .prompt-text {
-      margin-top: 7px; font-size: 0.72rem; color: var(--muted);
-      line-height: 1.5; font-style: italic;
-      background: var(--s2); border-radius: 6px; padding: 8px 10px;
-    }
-
-    /* CHANGE KEY BUTTON */
-    .corner-key {
-      position: fixed; bottom: 14px; right: 14px;
-      z-index: 50; font-size: 0.75rem;
-    }
-
-    /* SCROLLBAR */
-    .results-panel::-webkit-scrollbar { width: 5px; }
-    .results-panel::-webkit-scrollbar-track { background: transparent; }
-    .results-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-    /* ── RESPONSIVE ──────────────────────────── */
-    @media (max-width: 580px) {
-      .cards-row { flex-direction: column; }
-      .split      { flex-direction: column; }
-      .topbar-title { font-size: 0.85rem; }
-      .results-panel { max-height: 75vh; }
+    @media (max-width: 480px) {
+      .q-card { padding: 20px 18px 18px; }
+      .start-card { padding: 28px 20px; }
+      .result-card { padding: 28px 20px; }
     }
   </style>
 </head>
 <body>
-
-<!-- ── API KEY MODAL ──────────────────────────────────────── -->
-<div class="overlay" id="apiOverlay">
-  <div class="modal">
-    <h2>🔑 Clé API Anthropic</h2>
-    <p>Entrez votre clé API Anthropic pour analyser les constellations et détecter les formes naturelles correspondantes. Elle sera stockée localement dans votre navigateur.</p>
-    <input class="field" type="password" id="apiInput" placeholder="sk-ant-api03-..." autocomplete="off" spellcheck="false" />
-    <div class="modal-actions">
-      <button class="btn btn-primary" id="saveKeyBtn">Enregistrer</button>
+<div id="stars-bg"></div>
+<div class="container">
+  <div class="header">
+    <h1>Quiz Permis de Conduire</h1>
+    <p>Vérifications techniques · Sécurité routière · Premiers secours</p>
+  </div>
+  <div id="screen-start" class="screen active">
+    <div class="start-card">
+      <div class="start-icon">🚗</div>
+      <h2>Prêt à réviser ?</h2>
+      <p>Ce quiz contient <strong>40 questions</strong> tirées de la banque officielle du Ministère de l'Intérieur. Après chaque réponse, tu sauras immédiatement si tu as juste — et sinon, la bonne réponse t'est donnée.</p>
+      <div class="badge-row">
+        <div class="badge">🔵 Sécurité routière</div>
+        <div class="badge">🟢 Premiers secours</div>
+        <div class="badge">🟡 Vérifications véhicule</div>
+        <div class="badge">40 questions</div>
+      </div>
+      <button class="btn-primary" id="btn-start">Commencer le quiz →</button>
+    </div>
+  </div>
+  <div id="screen-quiz" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span class="q-num" id="q-counter">Question 1 / 40</span>
+        <span class="score-live" id="score-live">Score : 0</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="q-card" id="q-card">
+      <div id="cat-badge" class="cat-badge"></div>
+      <p class="q-text" id="q-text"></p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback">
+        <span class="feedback-icon" id="fb-icon"></span>
+        <div class="feedback-body" id="fb-body"></div>
+      </div>
+    </div>
+    <button class="btn-next" id="btn-next">Question suivante →</button>
+  </div>
+  <div id="screen-result" class="screen">
+    <div class="result-card">
+      <div class="result-score-ring">
+        <svg viewBox="0 0 140 140" width="140" height="140">
+          <circle class="ring-bg" cx="70" cy="70" r="60"/>
+          <circle class="ring-fill" id="ring-arc" cx="70" cy="70" r="60" stroke-dasharray="376.99" stroke-dashoffset="376.99" stroke="var(--accent)"/>
+        </svg>
+        <div class="ring-text">
+          <span class="ring-num" id="final-score-num">0/40</span>
+          <span class="ring-sub" id="final-pct">0 %</span>
+        </div>
+      </div>
+      <div class="result-grade" id="result-grade"></div>
+      <p class="result-msg" id="result-msg"></p>
+      <div class="result-stats">
+        <div class="stat-box"><div class="stat-num green" id="stat-ok">0</div><div class="stat-label">Bonnes réponses</div></div>
+        <div class="stat-box"><div class="stat-num red" id="stat-ko">0</div><div class="stat-label">Erreurs</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-pct">0%</div><div class="stat-label">Taux de réussite</div></div>
+      </div>
+      <button class="review-toggle" id="review-toggle">Voir le détail des réponses ▼</button>
+      <div class="review-list" id="review-list"></div>
+      <button class="btn-primary" id="btn-restart">Recommencer le quiz ↺</button>
     </div>
   </div>
 </div>
-
-<!-- ── APP ───────────────────────────────────────────────── -->
-<div id="app">
-
-  <div class="topbar">
-    <span class="topbar-title">✦ Constellation → Forme Naturelle</span>
-    <div class="pill">Points : <b id="ptCount">0</b> / 10</div>
-    <div class="pill" id="linkPill" style="display:none">Liens : <b id="lkCount">0</b></div>
-    <div class="spacer"></div>
-    <button class="btn btn-ghost btn-sm" id="resetBtn">Réinitialiser</button>
-    <button class="btn btn-primary btn-sm" id="validateBtn" disabled>Valider la constellation</button>
-  </div>
-
-  <div class="canvas-wrap" id="wrap">
-    <canvas id="cvs"></canvas>
-
-    <div class="hint" id="hint">Cliquez pour créer des étoiles · min 5, max 10</div>
-
-    <div class="loading-veil hidden" id="loadVeil">
-      <div class="spin-ring"></div>
-      <p id="loadMsg">Analyse en cours…</p>
-    </div>
-
-    <!-- RESULTS -->
-    <div class="results-panel" id="results">
-      <div class="panel-header">
-        <span class="panel-title">Formes naturelles détectées</span>
-        <button class="btn btn-ghost btn-sm" id="closeResults">↓ Fermer</button>
-      </div>
-      <div class="cards-row" id="cardsRow"></div>
-      <div class="split" id="splitPanel">
-        <div class="split-l" id="splitL">
-          <div class="panel-title" style="margin-bottom:10px">Votre constellation</div>
-          <svg id="miniSvg" class="mini-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"></svg>
-        </div>
-        <div class="split-r" id="splitR">
-          <div class="panel-title">Forme naturelle</div>
-          <div class="img-box" id="imgBox">
-            <div class="img-spinner" id="imgSpinner"><div class="spin-ring"></div></div>
-            <img id="genImg" alt="Forme naturelle" />
-          </div>
-          <details class="prompt-box" id="promptBox">
-            <summary>Voir le prompt utilisé</summary>
-            <p class="prompt-text" id="promptTxt"></p>
-          </details>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<button class="btn btn-ghost btn-sm corner-key" id="changeKeyBtn">🔑 Changer la clé</button>
-
-<!-- ── SCRIPT ─────────────────────────────────────────────── -->
 <script>
 'use strict';
-
-// ─── CONFIG ──────────────────────────────────────────────────
-const MAX_PTS   = 10;
-const MIN_PTS   = 5;
-const PT_RADIUS = 7;
-const HIT_R     = 15;
-
-// ─── STATE ───────────────────────────────────────────────────
-const S = {
-  pts:      [],   // {x, y}
-  links:    [],   // {a, b}  indices
-  sel:      -1,   // selected point index
-  stars:    [],
-  results:  null,
-  activeCd: 0,
-};
-
-// ─── ELEMENTS ────────────────────────────────────────────────
-const $ = id => document.getElementById(id);
-const cvs         = $('cvs');
-const ctx         = cvs.getContext('2d');
-const wrap        = $('wrap');
-const apiOverlay  = $('apiOverlay');
-const apiInput    = $('apiInput');
-const saveKeyBtn  = $('saveKeyBtn');
-const resetBtn    = $('resetBtn');
-const validateBtn = $('validateBtn');
-const ptCountEl   = $('ptCount');
-const lkCountEl   = $('lkCount');
-const linkPill    = $('linkPill');
-const hintEl      = $('hint');
-const loadVeil    = $('loadVeil');
-const loadMsg     = $('loadMsg');
-const resultsEl   = $('results');
-const cardsRow    = $('cardsRow');
-const miniSvg     = $('miniSvg');
-const imgBox      = $('imgBox');
-const imgSpinner  = $('imgSpinner');
-const genImg      = $('genImg');
-const promptTxt   = $('promptTxt');
-const changeKeyBtn= $('changeKeyBtn');
-const closeResults= $('closeResults');
-
-// ─── API KEY ─────────────────────────────────────────────────
-const getKey  = () => localStorage.getItem('ant_api_key') || '';
-const setKey  = k  => localStorage.setItem('ant_api_key', k);
-
-function initKey() {
-  if (!getKey()) { apiOverlay.classList.remove('hidden'); }
-}
-
-saveKeyBtn.addEventListener('click', () => {
-  const v = apiInput.value.trim();
-  if (!v) { apiInput.classList.add('error'); return; }
-  apiInput.classList.remove('error');
-  setKey(v);
-  apiOverlay.classList.add('hidden');
-});
-apiInput.addEventListener('keydown', e => { if (e.key === 'Enter') saveKeyBtn.click(); });
-changeKeyBtn.addEventListener('click', () => {
-  apiInput.value = getKey();
-  apiOverlay.classList.remove('hidden');
-});
-
-// ─── CANVAS RESIZE ───────────────────────────────────────────
-function resizeCvs() {
-  const r = wrap.getBoundingClientRect();
-  cvs.width  = r.width  * devicePixelRatio;
-  cvs.height = r.height * devicePixelRatio;
-  cvs.style.width  = r.width  + 'px';
-  cvs.style.height = r.height + 'px';
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-  genStars(r.width, r.height);
-  draw();
-}
-
-function cssW() { return parseFloat(cvs.style.width)  || cvs.width  / devicePixelRatio; }
-function cssH() { return parseFloat(cvs.style.height) || cvs.height / devicePixelRatio; }
-
-// ─── STARS ───────────────────────────────────────────────────
-function genStars(w, h) {
-  S.stars = [];
-  const n = Math.floor((w * h) / 2800);
-  for (let i = 0; i < n; i++) {
-    S.stars.push({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 1.1 + 0.2,
-      a: Math.random() * 0.55 + 0.15,
-      da: (Math.random() - 0.5) * 0.004,
-    });
-  }
-}
-
-// ─── DRAW ─────────────────────────────────────────────────────
-function draw() {
-  const W = cssW(), H = cssH();
-  ctx.clearRect(0, 0, W, H);
-
-  // bg
-  ctx.fillStyle = '#07071a';
-  ctx.fillRect(0, 0, W, H);
-
-  // stars
-  for (const s of S.stars) {
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255,255,255,${s.a.toFixed(2)})`;
-    ctx.fill();
-  }
-
-  // links
-  for (const l of S.links) {
-    const a = S.pts[l.a], b = S.pts[l.b];
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
-    ctx.strokeStyle = 'rgba(74,158,255,0.45)';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  }
-
-  // preview line from selected to mouse (stored in S.mouse)
-  if (S.sel !== -1 && S.mouse) {
-    const p = S.pts[S.sel];
-    ctx.beginPath();
-    ctx.moveTo(p.x, p.y);
-    ctx.lineTo(S.mouse.x, S.mouse.y);
-    ctx.strokeStyle = 'rgba(74,158,255,0.2)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 6]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  // points
-  for (let i = 0; i < S.pts.length; i++) {
-    const p = S.pts[i];
-    const isSel = i === S.sel;
-    const col   = isSel ? '#ffd700' : '#ffffff';
-    const halo  = isSel ? 22 : 16;
-
-    // halo gradient
-    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, halo);
-    g.addColorStop(0, isSel ? 'rgba(255,215,0,0.35)' : 'rgba(150,180,255,0.25)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, halo, 0, Math.PI * 2);
-    ctx.fillStyle = g;
-    ctx.fill();
-
-    // core
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, PT_RADIUS, 0, Math.PI * 2);
-    ctx.fillStyle = col;
-    ctx.shadowBlur = isSel ? 12 : 6;
-    ctx.shadowColor = col;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    // inner highlight
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, PT_RADIUS * 0.42, 0, Math.PI * 2);
-    ctx.fillStyle = isSel ? 'rgba(255,255,200,0.9)' : 'rgba(210,230,255,0.85)';
-    ctx.fill();
-  }
-}
-
-// ─── TWINKLE LOOP ────────────────────────────────────────────
-let tick = 0;
-(function loop() {
-  requestAnimationFrame(loop);
-  tick++;
-  if (tick % 4 === 0) {
-    for (const s of S.stars) {
-      s.a += s.da;
-      if (s.a > 0.75 || s.a < 0.1) s.da *= -1;
-    }
-    draw();
-  }
-})();
-
-// ─── HIT TEST ────────────────────────────────────────────────
-function findPt(x, y) {
-  for (let i = S.pts.length - 1; i >= 0; i--) {
-    const p = S.pts[i];
-    if (Math.hypot(p.x - x, p.y - y) <= HIT_R) return i;
-  }
-  return -1;
-}
-function linkExists(a, b) {
-  return S.links.some(l => (l.a===a&&l.b===b)||(l.a===b&&l.b===a));
-}
-
-// ─── CANVAS INTERACTION ──────────────────────────────────────
-function getXY(e) {
-  const r = cvs.getBoundingClientRect();
-  const src = e.touches ? e.touches[0] : (e.changedTouches ? e.changedTouches[0] : e);
-  return { x: src.clientX - r.left, y: src.clientY - r.top };
-}
-
-cvs.addEventListener('pointermove', e => {
-  const {x, y} = getXY(e);
-  S.mouse = {x, y};
-  const hit = findPt(x, y);
-  cvs.style.cursor = hit !== -1 ? 'pointer' : 'crosshair';
-});
-
-cvs.addEventListener('pointerleave', () => { S.mouse = null; });
-
-cvs.addEventListener('pointerdown', e => {
-  // prevent default to avoid ghost click on mobile
-  if (e.pointerType !== 'mouse') e.preventDefault();
-});
-
-cvs.addEventListener('click', handleClick);
-cvs.addEventListener('touchend', e => {
-  e.preventDefault();
-  const t = e.changedTouches[0];
-  handleClick({ clientX: t.clientX, clientY: t.clientY, _touch: true });
-}, { passive: false });
-
-function handleClick(e) {
-  const {x, y} = getXY(e);
-  const hit = findPt(x, y);
-
-  if (hit !== -1) {
-    // clicked existing point
-    if (S.sel === -1) {
-      S.sel = hit;                             // select
-    } else if (S.sel === hit) {
-      S.sel = -1;                              // deselect
-    } else {
-      if (!linkExists(S.sel, hit)) S.links.push({a: S.sel, b: hit});
-      S.sel = hit;                             // move selection
-    }
-  } else {
-    // clicked empty space
-    if (S.pts.length >= MAX_PTS) { S.sel = -1; refresh(); draw(); return; }
-    const ni = S.pts.length;
-    S.pts.push({x, y});
-    if (S.sel !== -1) S.links.push({a: S.sel, b: ni});
-    S.sel = ni;
-  }
-
-  refresh();
-  draw();
-}
-
-// ─── UI REFRESH ──────────────────────────────────────────────
-const HINTS = [
-  'Cliquez pour créer des étoiles · min 5, max 10',
-  'Point sélectionné · cliquez sur l\'espace vide pour ajouter un point lié',
-  'Point sélectionné · cliquez sur un autre point pour le relier',
-  'Maximum 10 points atteint · sélectionnez un point ou validez',
+const QUESTIONS = [
+  { cat:'qser', q:"Pourquoi doit-on régler la hauteur des feux de son véhicule ?", choices:["Pour économiser de l'énergie","Pour ne pas éblouir les autres usagers","Pour améliorer uniquement la visibilité du conducteur","Pour passer le contrôle technique sans contre-visite"], correct:1 },
+  { cat:'vehicule', q:"Pourquoi est-il préférable d'utiliser un liquide lave-glace spécial en hiver ?", choices:["Il nettoie mieux les insectes sur le pare-brise","Il protège les joints du pare-brise","Pour éviter le gel du liquide","Il est moins coûteux que l'eau"], correct:2 },
+  { cat:'qser', q:"Quel est l'intérêt de la position \"nuit\" du rétroviseur intérieur ?", choices:["Améliorer la visibilité de nuit vers l'avant","Réduire la fatigue oculaire du conducteur","Éviter les reflets du soleil en journée","Ne pas être ébloui par les feux du véhicule suiveur"], correct:3 },
+  { cat:'vehicule', q:"Où peut-on trouver les pressions préconisées pour les pneumatiques ?", choices:["Sur le tableau de bord uniquement","Sur une plaque sur une portière, dans la notice ou au niveau de la trappe à carburant","Dans le coffre du véhicule","Sur le capot moteur"], correct:1 },
+  { cat:'qser', q:"Comment détecter l'usure des essuie-glaces en circulation ?", choices:["Quand ils font un bruit anormal","Quand ils s'arrêtent soudainement de fonctionner","En cas de pluie, lorsqu'ils laissent des traces sur le pare-brise","En vérifiant leur épaisseur chaque mois"], correct:2 },
+  { cat:'secours', q:"Qu'est-ce qu'une perte de connaissance ?", choices:["La victime ne respire pas et son cœur s'est arrêté","La victime saigne abondamment et est agitée","La victime ne répond pas et ne réagit pas mais respire","La victime est en arrêt cardiaque"], correct:2 },
+  { cat:'qser', q:"En cas de panne ou d'accident, quel autre accessoire de sécurité est obligatoire en plus du gilet de haute visibilité ?", choices:["Un extincteur","Le triangle de pré-signalisation","Une lampe torche","Une trousse de premiers secours"], correct:1 },
+  { cat:'vehicule', q:"Quelle est la conséquence d'un niveau insuffisant du liquide de frein ?", choices:["Une surchauffe du moteur","Une usure prématurée des pneumatiques","Une perte d'efficacité du freinage","Une panne du système électrique"], correct:2 },
+  { cat:'qser', q:"Quels documents doit-on présenter (avec le certificat d'immatriculation) lors d'un contrôle par les forces de l'ordre ?", choices:["Le carnet d'entretien et le permis de conduire","Le constat amiable et l'attestation d'assurance","La carte d'identité et le permis de conduire","L'attestation d'assurance et le permis de conduire"], correct:3 },
+  { cat:'secours', q:"Quels sont les numéros d'urgence à composer ?", choices:["Le 17, le 15 et le 112","Le 18, le 15 et le 112","Le 18, le 17 et le 15","Le 15, le 17 et le 112"], correct:1 },
+  { cat:'vehicule', q:"Quel est le danger si l'on complète le niveau du liquide de refroidissement lorsque le moteur est chaud ?", choices:["Un risque d'explosion du moteur","Un risque de panne électrique","Un risque de brûlure","Un risque de gel du circuit"], correct:2 },
+  { cat:'qser', q:"Quelle est la conséquence d'une panne de dégivrage de la lunette arrière ?", choices:["Une panne de l'essuie-glace arrière","Un risque de court-circuit","Une insuffisance ou une absence de visibilité vers l'arrière","Un blocage des portières arrière"], correct:2 },
+  { cat:'secours', q:"Hors autoroute, où doit être placé le triangle de pré-signalisation en cas de panne ou d'accident ?", choices:["À environ 10 m de la panne ou de l'accident","À environ 50 m de la panne ou de l'accident","À environ 100 m de la panne ou de l'accident","À environ 30 m, ou avant un virage ou un sommet de côte"], correct:3 },
+  { cat:'qser', q:"Quelle est la signification d'un clignotement plus rapide que la normale ?", choices:["Un problème de batterie","Non fonctionnement de l'une des ampoules","Un problème de fusible","Une surtension du circuit électrique"], correct:1 },
+  { cat:'vehicule', q:"Quelles sont les conditions à respecter pour contrôler le niveau d'huile moteur ?", choices:["Moteur chaud, sur terrain plat","Moteur tournant au ralenti","Moteur froid et sur un terrain plat","Peu importe les conditions"], correct:2 },
+  { cat:'qser', q:"À partir de quel taux d'alcoolémie est-on en infraction en période de permis probatoire ?", choices:["0,5 g/l","0,8 g/l","0,4 g/l","0,2 g/l"], correct:3 },
+  { cat:'qser', q:"Dans quels cas doit-on utiliser les feux de détresse ?", choices:["Par temps de brouillard ou de neige","En cas de panne, d'accident ou de ralentissement important","Seulement lors d'un accident grave","Quand on s'arrête temporairement sur l'accotement"], correct:1 },
+  { cat:'vehicule', q:"Quel est le principal risque d'un manque d'huile moteur ?", choices:["Un risque d'incendie du moteur","Un risque de détérioration ou de casse du moteur","Une surconsommation de carburant","Une panne du système de refroidissement"], correct:1 },
+  { cat:'vehicule', q:"Qu'est-ce qui peut provoquer la décharge de la batterie, moteur éteint ?", choices:["La chaleur excessive","Le froid hivernal","Les feux ou accessoires électriques en fonctionnement","Une fuite de liquide de frein"], correct:2 },
+  { cat:'vehicule', q:"Quelle est la conséquence d'une température trop élevée du liquide de refroidissement ?", choices:["Une panne électrique du véhicule","Un gel du circuit de refroidissement","Une surchauffe ou une casse moteur","Une perte de puissance temporaire"], correct:2 },
+  { cat:'secours', q:"Comment arrêter une hémorragie ?", choices:["En appliquant de la glace sur la plaie","En surélevant uniquement le membre blessé","En posant un bandage lâche sur la blessure","En appuyant fortement sur l'endroit qui saigne avec les doigts ou la paume, avec un tissu propre"], correct:3 },
+  { cat:'qser', q:"Quelle précaution prendre pour que les enfants à l'arrière ne puissent pas ouvrir leur portière depuis l'intérieur ?", choices:["Mettre le verrouillage central","Demander aux enfants de ne pas toucher les portières","Actionner la sécurité enfant sur les deux portières arrière","Installer les enfants au centre de la banquette"], correct:2 },
+  { cat:'qser', q:"Quelle est l'utilité des dispositifs réfléchissants sur un véhicule ?", choices:["Décorer le véhicule","Indiquer le tonnage du véhicule","Rendre visible le véhicule la nuit","Signaler le sens de circulation"], correct:2 },
+  { cat:'secours', q:"À quel moment peut-on mettre fin à un appel téléphonique avec les services de secours ?", choices:["Quand on a donné toutes les informations nécessaires","Après 3 minutes de communication","Uniquement lorsque notre correspondant nous invite à le faire","Quand les secours arrivent sur les lieux"], correct:2 },
+  { cat:'qser', q:"Dans quels cas peut-on utiliser l'avertisseur sonore en agglomération ?", choices:["Pour avertir un piéton inattentif","Pour signaler son mécontentement face à un autre conducteur","En cas de danger immédiat","Pour avertir lors d'un dépassement"], correct:2 },
+  { cat:'qser', q:"Par temps clair, à quelle distance les feux de position doivent-ils être visibles ?", choices:["À 50 mètres","À 100 mètres","À 150 mètres","À 200 mètres"], correct:2 },
+  { cat:'qser', q:"Quel est le risque de maintenir les feux de route lors d'un croisement avec d'autres usagers ?", choices:["Une panne des feux","Un risque d'éblouissement des autres usagers","Une surconsommation d'électricité","Un risque de surchauffe des phares"], correct:1 },
+  { cat:'qser', q:"En cas d'accident, dans quel délai maximum doit-on transmettre le constat amiable à l'assureur ?", choices:["24 heures","48 heures","5 jours","10 jours"], correct:2 },
+  { cat:'qser', q:"Utilise-t-on le triangle de pré-signalisation sur autoroute ?", choices:["Oui, obligatoirement","Oui, mais seulement la nuit","Non","Oui, mais uniquement en cas d'accident grave"], correct:2 },
+  { cat:'qser', q:"Quelle est la conséquence en cas de panne des feux de stop ?", choices:["Une amende automatique","Un manque d'information pour les usagers suiveurs et un risque de collision","Un blocage du frein à main","Une panne électrique générale"], correct:1 },
+  { cat:'qser', q:"Peut-on utiliser les feux de brouillard arrière par forte pluie ?", choices:["Oui, c'est recommandé par forte pluie","Non","Oui, mais seulement la nuit","Oui, si la visibilité est inférieure à 50 m"], correct:1 },
+  { cat:'qser', q:"Qu'est-ce que l'aquaplanage et quelle peut être sa conséquence ?", choices:["Une panne du système de freinage ABS par temps de pluie","Un problème de direction assistée par temps de pluie","La présence d'un film d'eau entre le pneumatique et la chaussée, pouvant entraîner une perte de contrôle","Un problème de pneumatique sous-gonflé sur route mouillée"], correct:2 },
+  { cat:'qser', q:"Dans quelle situation doit-on désactiver l'airbag du passager avant ?", choices:["Quand on transporte des bagages lourds en avant","Toujours lorsqu'un enfant voyage à l'avant","Lors du transport d'un enfant à l'avant dans un siège auto dos à la route","Jamais, car c'est dangereux de le désactiver"], correct:2 },
+  { cat:'qser', q:"Quelles sont les conséquences d'un mauvais réglage des feux de croisement ?", choices:["Une surconsommation électrique","Une usure prématurée des ampoules","Un déclenchement automatique des feux de route","Une mauvaise vision vers l'avant et un risque d'éblouissement des autres usagers"], correct:3 },
+  { cat:'vehicule', q:"À quelle fréquence est-il préconisé de vérifier la pression des pneus ?", choices:["Chaque semaine","Tous les 6 mois","Chaque mois et avant chaque long trajet","Seulement lors du contrôle technique"], correct:2 },
+  { cat:'secours', q:"Quel comportement adopter face à une victime en arrêt cardiaque ?", choices:["La placer en position latérale de sécurité et alerter les secours","Alerter les secours, pratiquer une réanimation cardio-pulmonaire et utiliser un DAE si possible","Lui faire boire de l'eau et attendre les secours","La couvrir et surveiller jusqu'à l'arrivée des secours"], correct:1 },
+  { cat:'secours', q:"Dans quel cas peut-on positionner une victime en Position Latérale de Sécurité (PLS) ?", choices:["Si la victime est en arrêt cardiaque","Si la victime saigne abondamment","Si la victime ne répond pas, ne réagit pas et respire","Si la victime est consciente mais blessée"], correct:2 },
+  { cat:'secours', q:"Quels sont les signes d'un arrêt cardiaque ?", choices:["La victime est consciente mais ne peut pas parler","La victime respire normalement mais ne réagit pas","La victime saigne et ne répond pas aux questions","La victime ne répond pas, ne réagit pas et ne respire pas ou présente une respiration anormale"], correct:3 },
+  { cat:'secours', q:"Pourquoi faut-il pratiquer immédiatement une réanimation cardio-pulmonaire sur une victime en arrêt cardiaque ?", choices:["Pour stabiliser la pression artérielle","Pour éviter les lésions musculaires","Car les lésions du cerveau surviennent dès les premières minutes","Pour prévenir une hémorragie interne"], correct:2 },
+  { cat:'secours', q:"Qu'est-ce qu'un Défibrillateur Automatisé Externe (DAE) ?", choices:["Un appareil pour mesurer la pression artérielle d'urgence","Un appareil qui peut permettre de rétablir une activité cardiaque normale à une victime en arrêt cardiaque","Un appareil uniquement réservé aux médecins","Un appareil pour pratiquer la ventilation artificielle"], correct:1 },
+  { cat:'secours', q:"Pourquoi l'alerte auprès des services de secours doit-elle être rapide et précise ?", choices:["Pour respecter les procédures légales","Pour faciliter le travail administratif des secours","Pour permettre aux services de secours d'apporter les moyens adaptés aux victimes dans le délai le plus court","Pour obtenir une assistance juridique plus rapidement"], correct:2 }
 ];
-function refresh() {
-  const n = S.pts.length;
-  ptCountEl.textContent = n;
-  lkCountEl.textContent = S.links.length;
-  linkPill.style.display = S.links.length ? '' : 'none';
-  validateBtn.disabled = n < MIN_PTS;
-
-  if (n === 0)             hintEl.textContent = HINTS[0];
-  else if (n >= MAX_PTS)   hintEl.textContent = HINTS[3];
-  else if (S.sel !== -1)   hintEl.textContent = HINTS[1];
-  else                     hintEl.textContent = HINTS[0];
-}
-
-// ─── RESET ───────────────────────────────────────────────────
-resetBtn.addEventListener('click', () => {
-  S.pts = []; S.links = []; S.sel = -1; S.results = null;
-  resultsEl.classList.remove('visible');
-  hintEl.classList.remove('fade');
-  refresh(); draw();
-});
-
-closeResults.addEventListener('click', () => {
-  resultsEl.classList.remove('visible');
-  hintEl.classList.remove('fade');
-});
-
-// ─── SHAPE DETECTION ─────────────────────────────────────────
-function analyzeShape() {
-  const pts = S.pts, lnks = S.links, n = pts.length;
-
-  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
-  const minX = Math.min(...xs), maxX = Math.max(...xs);
-  const minY = Math.min(...ys), maxY = Math.max(...ys);
-  const rX = maxX - minX || 1, rY = maxY - minY || 1;
-
-  const normalized = pts.map(p => ({
-    x: +((p.x - minX) / rX).toFixed(3),
-    y: +((p.y - minY) / rY).toFixed(3),
-  }));
-
-  const degrees = pts.map((_, i) => lnks.filter(l => l.a===i||l.b===i).length);
-
-  const cx = xs.reduce((a,b)=>a+b,0)/n;
-  const cy = ys.reduce((a,b)=>a+b,0)/n;
-  const dists = pts.map(p => Math.hypot(p.x-cx, p.y-cy));
-  const avgD  = dists.reduce((a,b)=>a+b,0)/n;
-  const cvD   = avgD > 0 ? Math.sqrt(dists.reduce((s,d)=>s+(d-avgD)**2,0)/n) / avgD : 1;
-
-  const aspect = Math.max(rX,rY) / (Math.min(rX,rY)+1);
-  const maxDeg = Math.max(...degrees);
-
-  let shape;
-  if (cvD < 0.28 && n >= 5)              shape = 'circulaire';
-  else if (aspect > 4.0)                  shape = 'linéaire';
-  else if (maxDeg >= 3)                   shape = 'ramifiée';
-  else if (rX*rY < cssW()*cssH()*0.07)   shape = 'compacte';
-  else                                     shape = 'étalée';
-
-  return {
-    n,
-    normalized,
-    extentH: +((maxX-minX)/cssW()).toFixed(3),
-    extentV: +((maxY-minY)/cssH()).toFixed(3),
-    degrees,
-    shape,
-    links: lnks.map(l=>({a:l.a,b:l.b})),
-  };
-}
-
-// ─── ANTHROPIC API ───────────────────────────────────────────
-async function callClaude(analysis) {
-  const key = getKey();
-  if (!key) throw new Error('Clé API manquante');
-
-  const userMsg =
-    `Constellation de ${analysis.n} points, forme globale : ${analysis.shape}.\n` +
-    `Coordonnées normalisées : ${JSON.stringify(analysis.normalized)}\n` +
-    `Étendue H=${analysis.extentH} V=${analysis.extentV}\n` +
-    `Degrés des nœuds : ${JSON.stringify(analysis.degrees)}\n` +
-    `Liens : ${JSON.stringify(analysis.links)}\n\n` +
-    `Propose 3 formes naturelles qui ressemblent à cette structure.`;
-
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'Content-Type':  'application/json',
-      'x-api-key':     key,
-      'anthropic-version': '2023-06-01',
-      'anthropic-dangerous-direct-browser-calls': 'true',
-    },
-    body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 1200,
-      system: `Tu es un expert en formes naturelles. Analyse la structure d'une constellation de points et propose 3 formes de la nature qui lui ressemblent. Réponds UNIQUEMENT en JSON valide sans backticks, tableau de 3 objets avec les champs : name (nom français), emoji, description (1 phrase sur la ressemblance structurelle), imagePrompt (prompt détaillé en anglais pour générer une image réaliste via Flux/DALL-E, qui décrit la forme naturelle ET intègre explicitement la disposition spatiale des nœuds de la constellation).`,
-      messages: [{ role: 'user', content: userMsg }],
-    }),
-  });
-
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err?.error?.message || `HTTP ${res.status}`);
-  }
-
-  const data = await res.json();
-  const raw  = data.content[0].text.trim();
-  try {
-    return JSON.parse(raw);
-  } catch {
-    const m = raw.match(/\[[\s\S]*\]/);
-    if (m) return JSON.parse(m[0]);
-    throw new Error('Réponse JSON invalide');
-  }
-}
-
-// ─── MINI SVG ────────────────────────────────────────────────
-function buildMiniSvg() {
-  const W = 300, H = 200, pad = 20;
-  const pts = S.pts;
-
-  const xs = pts.map(p=>p.x), ys = pts.map(p=>p.y);
-  const minX = Math.min(...xs), maxX = Math.max(...xs);
-  const minY = Math.min(...ys), maxY = Math.max(...ys);
-  const rX = maxX-minX||1, rY = maxY-minY||1;
-  const sc  = Math.min((W-pad*2)/rX, (H-pad*2)/rY);
-  const offX = pad + ((W-pad*2) - rX*sc)/2;
-  const offY = pad + ((H-pad*2) - rY*sc)/2;
-
-  const tx = p => offX + (p.x-minX)*sc;
-  const ty = p => offY + (p.y-minY)*sc;
-
-  // mini stars
-  let stars = '';
-  for (let i = 0; i < 60; i++) {
-    const sx = Math.random()*W, sy = Math.random()*H;
-    const sr = Math.random()*0.8+0.2;
-    const sa = (Math.random()*0.4+0.15).toFixed(2);
-    stars += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${sr}" fill="rgba(255,255,255,${sa})"/>`;
-  }
-
-  let links = '';
-  for (const l of S.links) {
-    const a = pts[l.a], b = pts[l.b];
-    links += `<line x1="${tx(a).toFixed(1)}" y1="${ty(a).toFixed(1)}" x2="${tx(b).toFixed(1)}" y2="${ty(b).toFixed(1)}" stroke="rgba(74,158,255,0.6)" stroke-width="1.5"/>`;
-  }
-
-  let points = '';
-  for (const p of pts) {
-    const px = tx(p).toFixed(1), py = ty(p).toFixed(1);
-    points += `<circle cx="${px}" cy="${py}" r="5" fill="white" filter="url(#sg)"/>`;
-    points += `<circle cx="${px}" cy="${py}" r="2.5" fill="rgba(210,230,255,0.9)"/>`;
-  }
-
-  miniSvg.innerHTML = `
-    <defs>
-      <filter id="sg" x="-100%" y="-100%" width="300%" height="300%">
-        <feGaussianBlur stdDeviation="2.5" result="b"/>
-        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-    <rect width="300" height="200" fill="#07071a" rx="8"/>
-    ${stars}${links}${points}
-  `;
-}
-
-// ─── IMAGE GENERATION ────────────────────────────────────────
-function loadGenImage(prompt) {
-  const seed = Math.floor(Math.random() * 999999);
-  const url  = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=512&model=flux&nologo=true&seed=${seed}`;
-
-  genImg.classList.remove('ready');
-  imgSpinner.classList.remove('hidden');
-  promptTxt.textContent = prompt;
-
-  genImg.onload = () => {
-    imgSpinner.classList.add('hidden');
-    genImg.classList.add('ready');
-  };
-  genImg.onerror = () => {
-    imgSpinner.classList.add('hidden');
-    genImg.alt = '⚠ Erreur de chargement';
-    genImg.classList.add('ready');
-  };
-  genImg.src = url;
-}
-
-// ─── DISPLAY RESULTS ─────────────────────────────────────────
-function showResults(data) {
-  S.results = data; S.activeCd = 0;
-  cardsRow.innerHTML = '';
-
-  data.forEach((r, i) => {
-    const el = document.createElement('div');
-    el.className = 'card' + (i === 0 ? ' active' : '');
-    el.innerHTML = `<div class="card-emoji">${r.emoji}</div><div class="card-name">${r.name}</div><div class="card-desc">${r.description}</div>`;
-    el.addEventListener('click', () => {
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      S.activeCd = i;
-      loadGenImage(data[i].imagePrompt);
-    });
-    cardsRow.appendChild(el);
-  });
-
-  buildMiniSvg();
-  resultsEl.classList.add('visible');
-  hintEl.classList.add('fade');
-  loadGenImage(data[0].imagePrompt);
-}
-
-// ─── VALIDATE ────────────────────────────────────────────────
-validateBtn.addEventListener('click', async () => {
-  if (S.pts.length < MIN_PTS) return;
-  const key = getKey();
-  if (!key) { apiOverlay.classList.remove('hidden'); return; }
-
-  loadVeil.classList.remove('hidden');
-  loadMsg.textContent = 'Analyse de la constellation…';
-  validateBtn.disabled = true;
-
-  try {
-    const analysis = analyzeShape();
-    loadMsg.textContent = 'Consultation de l\'IA…';
-    const results = await callClaude(analysis);
-    showResults(results);
-  } catch (err) {
-    console.error(err);
-    alert(`Erreur : ${err.message}`);
-  } finally {
-    loadVeil.classList.add('hidden');
-    validateBtn.disabled = S.pts.length < MIN_PTS;
-  }
-});
-
-// ─── INIT ─────────────────────────────────────────────────────
-window.addEventListener('resize', resizeCvs);
-initKey();
-resizeCvs();
-refresh();
+(function buildStars(){const bg=document.getElementById('stars-bg');for(let i=0;i<90;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2+0.5;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--lo:${(Math.random()*0.2+0.05).toFixed(2)};--hi:${(Math.random()*0.4+0.3).toFixed(2)};--dur:${(Math.random()*4+2).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s;`;bg.appendChild(s);}})();
+let state={idx:0,score:0,answered:false,history:[],shuffled:[]};
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const CAT_LABELS={qser:'Sécurité routière',secours:'Premiers secours',vehicule:'Vérifications véhicule'};
+const CAT_CLASS={qser:'cat-qser',secours:'cat-secours',vehicule:'cat-vehicule'};
+const LETTERS=['A','B','C','D'];
+const screens={start:$('screen-start'),quiz:$('screen-quiz'),result:$('screen-result')};
+function $(id){return document.getElementById(id);}
+function showScreen(name){Object.values(screens).forEach(s=>s.classList.remove('active'));screens[name].classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function startQuiz(){state={idx:0,score:0,answered:false,history:[],shuffled:shuffle(QUESTIONS)};showScreen('quiz');renderQuestion();}
+function renderQuestion(){const q=state.shuffled[state.idx];state.answered=false;const pct=(state.idx/40)*100;$('progress-fill').style.width=pct+'%';$('q-counter').textContent=`Question ${state.idx+1} / 40`;$('score-live').textContent=`Score : ${state.score}`;const cb=$('cat-badge');cb.textContent=CAT_LABELS[q.cat];cb.className='cat-badge '+CAT_CLASS[q.cat];$('q-text').textContent=q.q;const ch=$('choices');ch.innerHTML='';q.choices.forEach((text,i)=>{const div=document.createElement('div');div.className='choice';div.innerHTML=`<div class="choice-letter">${LETTERS[i]}</div><div class="choice-text">${text}</div>`;div.addEventListener('click',()=>answer(i));ch.appendChild(div);});const fb=$('feedback');fb.className='feedback';fb.style.display='none';$('btn-next').classList.remove('show');const card=$('q-card');card.style.animation='none';requestAnimationFrame(()=>{card.style.animation='';});}
+function answer(chosen){if(state.answered)return;state.answered=true;const q=state.shuffled[state.idx];const ok=chosen===q.correct;if(ok)state.score++;const allChoices=$('choices').querySelectorAll('.choice');allChoices.forEach((el,i)=>{el.classList.add('locked');if(i===q.correct)el.classList.add('correct');if(i===chosen&&!ok)el.classList.add('wrong');});const fb=$('feedback');fb.style.display='';if(ok){fb.className='feedback show ok';$('fb-icon').textContent='✅';$('fb-body').innerHTML='<strong>Bonne réponse !</strong>';}else{fb.className='feedback show ko';$('fb-icon').textContent='❌';$('fb-body').innerHTML=`<strong>Mauvaise réponse.</strong> La bonne réponse était : <em>${q.choices[q.correct]}</em>`;}state.history.push({q:q.q,correct:q.choices[q.correct],ok});const bn=$('btn-next');bn.classList.add('show');bn.textContent=state.idx<39?'Question suivante →':'Voir mes résultats →';$('score-live').textContent=`Score : ${state.score}`;}
+function next(){state.idx++;if(state.idx>=40){showResult();return;}renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
+function showResult(){const pct=Math.round((state.score/40)*100);$('final-score-num').textContent=`${state.score}/40`;$('final-pct').textContent=`${pct} %`;$('stat-ok').textContent=state.score;$('stat-ko').textContent=40-state.score;$('stat-pct').textContent=pct+'%';let grade,msg,color;if(pct>=90){grade='⭐ Excellent !';msg='Bravo, tu maîtrises parfaitement le cours. Tu es prêt(e) pour samedi !';color='#22c55e';}else if(pct>=75){grade='👍 Très bien !';msg='Bon résultat ! Revois les quelques points manqués et tu seras au top.';color='#4a9eff';}else if(pct>=60){grade='📚 Bien, continue.';msg='Quelques lacunes à combler. Concentre-toi sur les réponses marquées en rouge.';color='#f59e0b';}else{grade='💪 À retravailler.';msg='Revois le cours et retente le quiz. Tu vas y arriver !';color='#ef4444';}$('result-grade').textContent=grade;$('result-grade').style.color=color;$('result-msg').textContent=msg;const arc=$('ring-arc');arc.style.stroke=color;const offset=376.99*(1-pct/100);setTimeout(()=>{arc.style.strokeDashoffset=offset;},100);$('review-list').innerHTML=state.history.map((h,i)=>`<div class="review-item ${h.ok?'ok':'ko'}"><div class="ri-q"><strong>Q${i+1}.</strong> ${h.q}</div><div class="ri-a">Bonne réponse : <span>${h.correct}</span></div></div>`).join('');showScreen('result');}
+$('review-toggle').addEventListener('click',()=>{const list=$('review-list');const toggle=$('review-toggle');const open=list.classList.toggle('open');toggle.textContent=open?'Masquer le détail ▲':'Voir le détail des réponses ▼';});
+$('btn-start').addEventListener('click',startQuiz);
+$('btn-next').addEventListener('click',next);
+$('btn-restart').addEventListener('click',startQuiz);
 </script>
 </body>
 </html>
