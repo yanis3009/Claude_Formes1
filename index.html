@@ -35,6 +35,7 @@
       padding: 24px 16px 48px;
     }
 
+    /* ── STARS ── */
     #stars-bg {
       position: fixed; inset: 0; pointer-events: none; z-index: 0;
       overflow: hidden;
@@ -48,11 +49,13 @@
       50%       { opacity: var(--hi, 0.6); }
     }
 
+    /* ── CONTAINER ── */
     .container {
       position: relative; z-index: 1;
       width: 100%; max-width: 720px;
     }
 
+    /* ── HEADER ── */
     .header {
       text-align: center;
       margin-bottom: 28px;
@@ -66,11 +69,15 @@
       background-clip: text;
       margin-bottom: 6px;
     }
-    .header p { color: var(--muted); font-size: 0.9rem; }
+    .header p {
+      color: var(--muted); font-size: 0.9rem;
+    }
 
+    /* ── SCREEN ── */
     .screen { display: none; }
     .screen.active { display: block; }
 
+    /* ── START SCREEN ── */
     .start-card {
       background: var(--s1);
       border: 1px solid var(--border);
@@ -79,81 +86,236 @@
       text-align: center;
     }
     .start-icon { font-size: 4rem; margin-bottom: 16px; }
-    .start-card h2 { font-size: 1.5rem; margin-bottom: 12px; }
-    .start-card p { color: var(--muted); line-height: 1.7; margin-bottom: 28px; font-size: 0.95rem; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 32px; }
-    .badge { background: var(--s2); border: 1px solid var(--border); border-radius: 20px; padding: 6px 16px; font-size: 0.82rem; color: var(--muted); }
+    .start-card h2 {
+      font-size: 1.5rem; margin-bottom: 12px;
+    }
+    .start-card p {
+      color: var(--muted); line-height: 1.7; margin-bottom: 28px; font-size: 0.95rem;
+    }
+    .badge-row {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center; margin-bottom: 32px;
+    }
+    .badge {
+      background: var(--s2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 6px 16px;
+      font-size: 0.82rem; color: var(--muted);
+    }
     .badge b { color: var(--accent); }
 
-    .progress-wrap { margin-bottom: 20px; }
-    .progress-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.82rem; }
+    /* ── PROGRESS ── */
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+    .progress-info {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; font-size: 0.82rem;
+    }
     .progress-info .q-num { color: var(--accent); font-weight: 600; }
     .progress-info .score-live { color: var(--muted); }
-    .progress-bar-bg { height: 6px; background: var(--s2); border-radius: 3px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #a78bfa); border-radius: 3px; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); }
+    .progress-bar-bg {
+      height: 6px; background: var(--s2); border-radius: 3px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #a78bfa);
+      border-radius: 3px;
+      transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
 
-    .cat-badge { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-bottom: 14px; }
+    /* ── CATEGORY BADGE ── */
+    .cat-badge {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.8px;
+      text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
+      margin-bottom: 14px;
+    }
     .cat-qser { background: rgba(74,158,255,0.15); color: var(--accent); border: 1px solid rgba(74,158,255,0.3); }
     .cat-secours { background: rgba(34,197,94,0.12); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
     .cat-vehicule { background: rgba(255,215,0,0.1); color: var(--gold); border: 1px solid rgba(255,215,0,0.2); }
 
-    .q-card { background: var(--s1); border: 1px solid var(--border); border-radius: 20px; padding: 28px 28px 24px; margin-bottom: 16px; animation: slideIn 0.3s cubic-bezier(0.4,0,0.2,1); }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-    .q-text { font-size: clamp(1rem, 2.5vw, 1.15rem); font-weight: 500; line-height: 1.55; margin-bottom: 22px; }
+    /* ── QUESTION CARD ── */
+    .q-card {
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      margin-bottom: 16px;
+      animation: slideIn 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .q-text {
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      font-weight: 500;
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
 
+    /* ── CHOICES ── */
     .choices { display: flex; flex-direction: column; gap: 10px; }
-    .choice { display: flex; align-items: flex-start; gap: 14px; background: var(--s2); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.12s; user-select: none; }
-    .choice:hover:not(.locked) { border-color: var(--accent); background: rgba(74,158,255,0.06); transform: translateX(3px); }
+
+    .choice {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--s2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+      user-select: none;
+    }
+    .choice:hover:not(.locked) {
+      border-color: var(--accent);
+      background: rgba(74,158,255,0.06);
+      transform: translateX(3px);
+    }
     .choice.locked { cursor: default; }
-    .choice-letter { flex-shrink: 0; width: 28px; height: 28px; background: var(--s1); border: 1.5px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: var(--muted); transition: all 0.2s; }
-    .choice-text { font-size: 0.95rem; line-height: 1.45; padding-top: 3px; }
 
-    .choice.correct { border-color: var(--green); background: rgba(34,197,94,0.08); }
-    .choice.correct .choice-letter { background: var(--green); border-color: var(--green); color: #fff; }
-    .choice.wrong { border-color: var(--red); background: rgba(239,68,68,0.07); }
-    .choice.wrong .choice-letter { background: var(--red); border-color: var(--red); color: #fff; }
+    .choice-letter {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--s1);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 700; color: var(--muted);
+      transition: all 0.2s;
+    }
+    .choice-text {
+      font-size: 0.95rem; line-height: 1.45; padding-top: 3px;
+    }
 
-    .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-size: 0.9rem; line-height: 1.5; display: none; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    /* States after answer */
+    .choice.correct {
+      border-color: var(--green);
+      background: rgba(34,197,94,0.08);
+    }
+    .choice.correct .choice-letter {
+      background: var(--green); border-color: var(--green);
+      color: #fff;
+    }
+    .choice.wrong {
+      border-color: var(--red);
+      background: rgba(239,68,68,0.07);
+    }
+    .choice.wrong .choice-letter {
+      background: var(--red); border-color: var(--red);
+      color: #fff;
+    }
+
+    /* ── FEEDBACK ── */
+    .feedback {
+      margin-top: 16px; padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem; line-height: 1.5;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
     .feedback.show { display: flex; gap: 10px; align-items: flex-start; }
-    .feedback.ok { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); color: #86efac; }
-    .feedback.ko { background: rgba(239,68,68,0.09); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
+    .feedback.ok   { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); color: #86efac; }
+    .feedback.ko   { background: rgba(239,68,68,0.09); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
     .feedback-icon { font-size: 1.1rem; flex-shrink: 0; line-height: 1.4; }
     .feedback-body strong { display: block; margin-bottom: 3px; }
 
-    .btn-next { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--accent), #6366f1); color: #fff; font-size: 1rem; font-weight: 600; border: none; border-radius: 12px; cursor: pointer; transition: opacity 0.15s, transform 0.12s, box-shadow 0.15s; box-shadow: 0 4px 20px rgba(74,158,255,0.25); display: none; margin-top: 16px; }
+    /* ── NEXT BUTTON ── */
+    .btn-next {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      color: #fff; font-size: 1rem; font-weight: 600;
+      border: none; border-radius: 12px;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.12s, box-shadow 0.15s;
+      box-shadow: 0 4px 20px rgba(74,158,255,0.25);
+      display: none;
+      margin-top: 16px;
+    }
     .btn-next.show { display: block; }
-    .btn-next:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-next:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 6px 24px rgba(74,158,255,0.35); }
     .btn-next:active { transform: translateY(0); }
 
-    .btn-primary { padding: 14px 32px; background: linear-gradient(135deg, var(--accent), #6366f1); color: #fff; font-size: 1rem; font-weight: 600; border: none; border-radius: 12px; cursor: pointer; transition: opacity 0.15s, transform 0.12s; box-shadow: 0 4px 20px rgba(74,158,255,0.25); }
+    /* ── START / RESTART BUTTON ── */
+    .btn-primary {
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      color: #fff; font-size: 1rem; font-weight: 600;
+      border: none; border-radius: 12px; cursor: pointer;
+      transition: opacity 0.15s, transform 0.12s;
+      box-shadow: 0 4px 20px rgba(74,158,255,0.25);
+    }
     .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
     .btn-primary:active { transform: translateY(0); }
 
-    .result-card { background: var(--s1); border: 1px solid var(--border); border-radius: 20px; padding: 40px 32px; text-align: center; animation: slideIn 0.4s cubic-bezier(0.4,0,0.2,1); }
-    .result-score-ring { width: 140px; height: 140px; margin: 0 auto 24px; position: relative; }
+    /* ── RESULT SCREEN ── */
+    .result-card {
+      background: var(--s1); border: 1px solid var(--border);
+      border-radius: 20px; padding: 40px 32px; text-align: center;
+      animation: slideIn 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .result-score-ring {
+      width: 140px; height: 140px; margin: 0 auto 24px;
+      position: relative;
+    }
     .result-score-ring svg { transform: rotate(-90deg); }
     .ring-bg { fill: none; stroke: var(--s2); stroke-width: 10; }
-    .ring-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(0.4,0,0.2,1); }
-    .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .ring-num { font-size: 2rem; font-weight: 800; }
+    .ring-fill {
+      fill: none; stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1s cubic-bezier(0.4,0,0.2,1);
+    }
+    .ring-text {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .ring-num {
+      font-size: 2rem; font-weight: 800;
+    }
     .ring-sub { font-size: 0.78rem; color: var(--muted); }
-    .result-grade { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
-    .result-msg { color: var(--muted); font-size: 0.92rem; margin-bottom: 28px; line-height: 1.6; }
-    .result-stats { display: flex; gap: 12px; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
-    .stat-box { background: var(--s2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 20px; min-width: 100px; }
+    .result-grade {
+      font-size: 1.5rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .result-msg {
+      color: var(--muted); font-size: 0.92rem; margin-bottom: 28px; line-height: 1.6;
+    }
+    .result-stats {
+      display: flex; gap: 12px; justify-content: center;
+      margin-bottom: 28px; flex-wrap: wrap;
+    }
+    .stat-box {
+      background: var(--s2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 20px; min-width: 100px;
+    }
     .stat-num { font-size: 1.5rem; font-weight: 700; }
     .stat-num.green { color: var(--green); }
-    .stat-num.red { color: var(--red); }
+    .stat-num.red   { color: var(--red); }
     .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
 
-    .review-toggle { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 10px; padding: 10px 20px; cursor: pointer; font-size: 0.85rem; margin-bottom: 20px; transition: border-color 0.15s, color 0.15s; }
+    /* ── REVIEW LIST ── */
+    .review-toggle {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--muted); border-radius: 10px; padding: 10px 20px;
+      cursor: pointer; font-size: 0.85rem; margin-bottom: 20px;
+      transition: border-color 0.15s, color 0.15s;
+    }
     .review-toggle:hover { border-color: var(--accent); color: var(--accent); }
     .review-list { display: none; text-align: left; margin-bottom: 24px; }
     .review-list.open { display: block; }
-    .review-item { border-left: 3px solid var(--border); padding: 10px 14px; margin-bottom: 10px; border-radius: 0 8px 8px 0; font-size: 0.85rem; line-height: 1.5; }
-    .review-item.ok { border-color: var(--green); background: rgba(34,197,94,0.05); }
-    .review-item.ko { border-color: var(--red); background: rgba(239,68,68,0.05); }
+    .review-item {
+      border-left: 3px solid var(--border);
+      padding: 10px 14px; margin-bottom: 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.85rem; line-height: 1.5;
+    }
+    .review-item.ok  { border-color: var(--green); background: rgba(34,197,94,0.05); }
+    .review-item.ko  { border-color: var(--red);   background: rgba(239,68,68,0.05); }
     .review-item .ri-q { color: var(--text); margin-bottom: 4px; }
     .review-item .ri-a { color: var(--muted); font-size: 0.8rem; }
     .review-item .ri-a span { color: var(--green); font-weight: 600; }
@@ -166,17 +328,26 @@
   </style>
 </head>
 <body>
+
 <div id="stars-bg"></div>
+
 <div class="container">
+
+  <!-- ── HEADER ── -->
   <div class="header">
     <h1>Quiz Permis de Conduire</h1>
     <p>Vérifications techniques · Sécurité routière · Premiers secours</p>
   </div>
+
+  <!-- ── START SCREEN ── -->
   <div id="screen-start" class="screen active">
     <div class="start-card">
       <div class="start-icon">🚗</div>
       <h2>Prêt à réviser ?</h2>
-      <p>Ce quiz contient <strong>40 questions</strong> tirées de la banque officielle du Ministère de l'Intérieur. Après chaque réponse, tu sauras immédiatement si tu as juste — et sinon, la bonne réponse t'est donnée.</p>
+      <p>
+        Ce quiz contient <strong>40 questions</strong> tirées de la banque officielle du Ministère de l'Intérieur.
+        Après chaque réponse, tu sauras immédiatement si tu as juste — et sinon, la bonne réponse t'est donnée.
+      </p>
       <div class="badge-row">
         <div class="badge">🔵 Sécurité routière</div>
         <div class="badge">🟢 Premiers secours</div>
@@ -186,6 +357,8 @@
       <button class="btn-primary" id="btn-start">Commencer le quiz →</button>
     </div>
   </div>
+
+  <!-- ── QUIZ SCREEN ── -->
   <div id="screen-quiz" class="screen">
     <div class="progress-wrap">
       <div class="progress-info">
@@ -196,6 +369,7 @@
         <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
       </div>
     </div>
+
     <div class="q-card" id="q-card">
       <div id="cat-badge" class="cat-badge"></div>
       <p class="q-text" id="q-text"></p>
@@ -205,96 +379,1227 @@
         <div class="feedback-body" id="fb-body"></div>
       </div>
     </div>
+
     <button class="btn-next" id="btn-next">Question suivante →</button>
   </div>
+
+  <!-- ── RESULT SCREEN ── -->
   <div id="screen-result" class="screen">
     <div class="result-card">
-      <div class="result-score-ring">
+      <div class="result-score-ring" id="score-ring">
         <svg viewBox="0 0 140 140" width="140" height="140">
           <circle class="ring-bg" cx="70" cy="70" r="60"/>
-          <circle class="ring-fill" id="ring-arc" cx="70" cy="70" r="60" stroke-dasharray="376.99" stroke-dashoffset="376.99" stroke="var(--accent)"/>
+          <circle class="ring-fill" id="ring-arc" cx="70" cy="70" r="60"
+            stroke-dasharray="376.99" stroke-dashoffset="376.99" stroke="var(--accent)"/>
         </svg>
         <div class="ring-text">
           <span class="ring-num" id="final-score-num">0/40</span>
           <span class="ring-sub" id="final-pct">0 %</span>
         </div>
       </div>
+
       <div class="result-grade" id="result-grade"></div>
       <p class="result-msg" id="result-msg"></p>
+
       <div class="result-stats">
-        <div class="stat-box"><div class="stat-num green" id="stat-ok">0</div><div class="stat-label">Bonnes réponses</div></div>
-        <div class="stat-box"><div class="stat-num red" id="stat-ko">0</div><div class="stat-label">Erreurs</div></div>
-        <div class="stat-box"><div class="stat-num" id="stat-pct">0%</div><div class="stat-label">Taux de réussite</div></div>
+        <div class="stat-box">
+          <div class="stat-num green" id="stat-ok">0</div>
+          <div class="stat-label">Bonnes réponses</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num red" id="stat-ko">0</div>
+          <div class="stat-label">Erreurs</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-pct">0%</div>
+          <div class="stat-label">Taux de réussite</div>
+        </div>
       </div>
+
       <button class="review-toggle" id="review-toggle">Voir le détail des réponses ▼</button>
       <div class="review-list" id="review-list"></div>
+
       <button class="btn-primary" id="btn-restart">Recommencer le quiz ↺</button>
     </div>
   </div>
+
 </div>
+
 <script>
 'use strict';
+
+/* ────────────────────────────────────────────────────────────────
+   QUESTIONS  (40 items)
+   cat: 'qser' | 'secours' | 'vehicule'
+   correct: index 0-3
+──────────────────────────────────────────────────────────────── */
 const QUESTIONS = [
-  { cat:'qser', q:"Pourquoi doit-on régler la hauteur des feux de son véhicule ?", choices:["Pour économiser de l'énergie","Pour ne pas éblouir les autres usagers","Pour améliorer uniquement la visibilité du conducteur","Pour passer le contrôle technique sans contre-visite"], correct:1 },
-  { cat:'vehicule', q:"Pourquoi est-il préférable d'utiliser un liquide lave-glace spécial en hiver ?", choices:["Il nettoie mieux les insectes sur le pare-brise","Il protège les joints du pare-brise","Pour éviter le gel du liquide","Il est moins coûteux que l'eau"], correct:2 },
-  { cat:'qser', q:"Quel est l'intérêt de la position \"nuit\" du rétroviseur intérieur ?", choices:["Améliorer la visibilité de nuit vers l'avant","Réduire la fatigue oculaire du conducteur","Éviter les reflets du soleil en journée","Ne pas être ébloui par les feux du véhicule suiveur"], correct:3 },
-  { cat:'vehicule', q:"Où peut-on trouver les pressions préconisées pour les pneumatiques ?", choices:["Sur le tableau de bord uniquement","Sur une plaque sur une portière, dans la notice ou au niveau de la trappe à carburant","Dans le coffre du véhicule","Sur le capot moteur"], correct:1 },
-  { cat:'qser', q:"Comment détecter l'usure des essuie-glaces en circulation ?", choices:["Quand ils font un bruit anormal","Quand ils s'arrêtent soudainement de fonctionner","En cas de pluie, lorsqu'ils laissent des traces sur le pare-brise","En vérifiant leur épaisseur chaque mois"], correct:2 },
-  { cat:'secours', q:"Qu'est-ce qu'une perte de connaissance ?", choices:["La victime ne respire pas et son cœur s'est arrêté","La victime saigne abondamment et est agitée","La victime ne répond pas et ne réagit pas mais respire","La victime est en arrêt cardiaque"], correct:2 },
-  { cat:'qser', q:"En cas de panne ou d'accident, quel autre accessoire de sécurité est obligatoire en plus du gilet de haute visibilité ?", choices:["Un extincteur","Le triangle de pré-signalisation","Une lampe torche","Une trousse de premiers secours"], correct:1 },
-  { cat:'vehicule', q:"Quelle est la conséquence d'un niveau insuffisant du liquide de frein ?", choices:["Une surchauffe du moteur","Une usure prématurée des pneumatiques","Une perte d'efficacité du freinage","Une panne du système électrique"], correct:2 },
-  { cat:'qser', q:"Quels documents doit-on présenter (avec le certificat d'immatriculation) lors d'un contrôle par les forces de l'ordre ?", choices:["Le carnet d'entretien et le permis de conduire","Le constat amiable et l'attestation d'assurance","La carte d'identité et le permis de conduire","L'attestation d'assurance et le permis de conduire"], correct:3 },
-  { cat:'secours', q:"Quels sont les numéros d'urgence à composer ?", choices:["Le 17, le 15 et le 112","Le 18, le 15 et le 112","Le 18, le 17 et le 15","Le 15, le 17 et le 112"], correct:1 },
-  { cat:'vehicule', q:"Quel est le danger si l'on complète le niveau du liquide de refroidissement lorsque le moteur est chaud ?", choices:["Un risque d'explosion du moteur","Un risque de panne électrique","Un risque de brûlure","Un risque de gel du circuit"], correct:2 },
-  { cat:'qser', q:"Quelle est la conséquence d'une panne de dégivrage de la lunette arrière ?", choices:["Une panne de l'essuie-glace arrière","Un risque de court-circuit","Une insuffisance ou une absence de visibilité vers l'arrière","Un blocage des portières arrière"], correct:2 },
-  { cat:'secours', q:"Hors autoroute, où doit être placé le triangle de pré-signalisation en cas de panne ou d'accident ?", choices:["À environ 10 m de la panne ou de l'accident","À environ 50 m de la panne ou de l'accident","À environ 100 m de la panne ou de l'accident","À environ 30 m, ou avant un virage ou un sommet de côte"], correct:3 },
-  { cat:'qser', q:"Quelle est la signification d'un clignotement plus rapide que la normale ?", choices:["Un problème de batterie","Non fonctionnement de l'une des ampoules","Un problème de fusible","Une surtension du circuit électrique"], correct:1 },
-  { cat:'vehicule', q:"Quelles sont les conditions à respecter pour contrôler le niveau d'huile moteur ?", choices:["Moteur chaud, sur terrain plat","Moteur tournant au ralenti","Moteur froid et sur un terrain plat","Peu importe les conditions"], correct:2 },
-  { cat:'qser', q:"À partir de quel taux d'alcoolémie est-on en infraction en période de permis probatoire ?", choices:["0,5 g/l","0,8 g/l","0,4 g/l","0,2 g/l"], correct:3 },
-  { cat:'qser', q:"Dans quels cas doit-on utiliser les feux de détresse ?", choices:["Par temps de brouillard ou de neige","En cas de panne, d'accident ou de ralentissement important","Seulement lors d'un accident grave","Quand on s'arrête temporairement sur l'accotement"], correct:1 },
-  { cat:'vehicule', q:"Quel est le principal risque d'un manque d'huile moteur ?", choices:["Un risque d'incendie du moteur","Un risque de détérioration ou de casse du moteur","Une surconsommation de carburant","Une panne du système de refroidissement"], correct:1 },
-  { cat:'vehicule', q:"Qu'est-ce qui peut provoquer la décharge de la batterie, moteur éteint ?", choices:["La chaleur excessive","Le froid hivernal","Les feux ou accessoires électriques en fonctionnement","Une fuite de liquide de frein"], correct:2 },
-  { cat:'vehicule', q:"Quelle est la conséquence d'une température trop élevée du liquide de refroidissement ?", choices:["Une panne électrique du véhicule","Un gel du circuit de refroidissement","Une surchauffe ou une casse moteur","Une perte de puissance temporaire"], correct:2 },
-  { cat:'secours', q:"Comment arrêter une hémorragie ?", choices:["En appliquant de la glace sur la plaie","En surélevant uniquement le membre blessé","En posant un bandage lâche sur la blessure","En appuyant fortement sur l'endroit qui saigne avec les doigts ou la paume, avec un tissu propre"], correct:3 },
-  { cat:'qser', q:"Quelle précaution prendre pour que les enfants à l'arrière ne puissent pas ouvrir leur portière depuis l'intérieur ?", choices:["Mettre le verrouillage central","Demander aux enfants de ne pas toucher les portières","Actionner la sécurité enfant sur les deux portières arrière","Installer les enfants au centre de la banquette"], correct:2 },
-  { cat:'qser', q:"Quelle est l'utilité des dispositifs réfléchissants sur un véhicule ?", choices:["Décorer le véhicule","Indiquer le tonnage du véhicule","Rendre visible le véhicule la nuit","Signaler le sens de circulation"], correct:2 },
-  { cat:'secours', q:"À quel moment peut-on mettre fin à un appel téléphonique avec les services de secours ?", choices:["Quand on a donné toutes les informations nécessaires","Après 3 minutes de communication","Uniquement lorsque notre correspondant nous invite à le faire","Quand les secours arrivent sur les lieux"], correct:2 },
-  { cat:'qser', q:"Dans quels cas peut-on utiliser l'avertisseur sonore en agglomération ?", choices:["Pour avertir un piéton inattentif","Pour signaler son mécontentement face à un autre conducteur","En cas de danger immédiat","Pour avertir lors d'un dépassement"], correct:2 },
-  { cat:'qser', q:"Par temps clair, à quelle distance les feux de position doivent-ils être visibles ?", choices:["À 50 mètres","À 100 mètres","À 150 mètres","À 200 mètres"], correct:2 },
-  { cat:'qser', q:"Quel est le risque de maintenir les feux de route lors d'un croisement avec d'autres usagers ?", choices:["Une panne des feux","Un risque d'éblouissement des autres usagers","Une surconsommation d'électricité","Un risque de surchauffe des phares"], correct:1 },
-  { cat:'qser', q:"En cas d'accident, dans quel délai maximum doit-on transmettre le constat amiable à l'assureur ?", choices:["24 heures","48 heures","5 jours","10 jours"], correct:2 },
-  { cat:'qser', q:"Utilise-t-on le triangle de pré-signalisation sur autoroute ?", choices:["Oui, obligatoirement","Oui, mais seulement la nuit","Non","Oui, mais uniquement en cas d'accident grave"], correct:2 },
-  { cat:'qser', q:"Quelle est la conséquence en cas de panne des feux de stop ?", choices:["Une amende automatique","Un manque d'information pour les usagers suiveurs et un risque de collision","Un blocage du frein à main","Une panne électrique générale"], correct:1 },
-  { cat:'qser', q:"Peut-on utiliser les feux de brouillard arrière par forte pluie ?", choices:["Oui, c'est recommandé par forte pluie","Non","Oui, mais seulement la nuit","Oui, si la visibilité est inférieure à 50 m"], correct:1 },
-  { cat:'qser', q:"Qu'est-ce que l'aquaplanage et quelle peut être sa conséquence ?", choices:["Une panne du système de freinage ABS par temps de pluie","Un problème de direction assistée par temps de pluie","La présence d'un film d'eau entre le pneumatique et la chaussée, pouvant entraîner une perte de contrôle","Un problème de pneumatique sous-gonflé sur route mouillée"], correct:2 },
-  { cat:'qser', q:"Dans quelle situation doit-on désactiver l'airbag du passager avant ?", choices:["Quand on transporte des bagages lourds en avant","Toujours lorsqu'un enfant voyage à l'avant","Lors du transport d'un enfant à l'avant dans un siège auto dos à la route","Jamais, car c'est dangereux de le désactiver"], correct:2 },
-  { cat:'qser', q:"Quelles sont les conséquences d'un mauvais réglage des feux de croisement ?", choices:["Une surconsommation électrique","Une usure prématurée des ampoules","Un déclenchement automatique des feux de route","Une mauvaise vision vers l'avant et un risque d'éblouissement des autres usagers"], correct:3 },
-  { cat:'vehicule', q:"À quelle fréquence est-il préconisé de vérifier la pression des pneus ?", choices:["Chaque semaine","Tous les 6 mois","Chaque mois et avant chaque long trajet","Seulement lors du contrôle technique"], correct:2 },
-  { cat:'secours', q:"Quel comportement adopter face à une victime en arrêt cardiaque ?", choices:["La placer en position latérale de sécurité et alerter les secours","Alerter les secours, pratiquer une réanimation cardio-pulmonaire et utiliser un DAE si possible","Lui faire boire de l'eau et attendre les secours","La couvrir et surveiller jusqu'à l'arrivée des secours"], correct:1 },
-  { cat:'secours', q:"Dans quel cas peut-on positionner une victime en Position Latérale de Sécurité (PLS) ?", choices:["Si la victime est en arrêt cardiaque","Si la victime saigne abondamment","Si la victime ne répond pas, ne réagit pas et respire","Si la victime est consciente mais blessée"], correct:2 },
-  { cat:'secours', q:"Quels sont les signes d'un arrêt cardiaque ?", choices:["La victime est consciente mais ne peut pas parler","La victime respire normalement mais ne réagit pas","La victime saigne et ne répond pas aux questions","La victime ne répond pas, ne réagit pas et ne respire pas ou présente une respiration anormale"], correct:3 },
-  { cat:'secours', q:"Pourquoi faut-il pratiquer immédiatement une réanimation cardio-pulmonaire sur une victime en arrêt cardiaque ?", choices:["Pour stabiliser la pression artérielle","Pour éviter les lésions musculaires","Car les lésions du cerveau surviennent dès les premières minutes","Pour prévenir une hémorragie interne"], correct:2 },
-  { cat:'secours', q:"Qu'est-ce qu'un Défibrillateur Automatisé Externe (DAE) ?", choices:["Un appareil pour mesurer la pression artérielle d'urgence","Un appareil qui peut permettre de rétablir une activité cardiaque normale à une victime en arrêt cardiaque","Un appareil uniquement réservé aux médecins","Un appareil pour pratiquer la ventilation artificielle"], correct:1 },
-  { cat:'secours', q:"Pourquoi l'alerte auprès des services de secours doit-elle être rapide et précise ?", choices:["Pour respecter les procédures légales","Pour faciliter le travail administratif des secours","Pour permettre aux services de secours d'apporter les moyens adaptés aux victimes dans le délai le plus court","Pour obtenir une assistance juridique plus rapidement"], correct:2 }
+  {
+    cat: 'qser',
+    q: "Pourquoi doit-on régler la hauteur des feux de son véhicule ?",
+    choices: [
+      "Pour économiser de l'énergie",
+      "Pour ne pas éblouir les autres usagers",
+      "Pour améliorer uniquement la visibilité du conducteur",
+      "Pour passer le contrôle technique sans contre-visite"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'vehicule',
+    q: "Pourquoi est-il préférable d'utiliser un liquide lave-glace spécial en hiver ?",
+    choices: [
+      "Il nettoie mieux les insectes sur le pare-brise",
+      "Il protège les joints du pare-brise",
+      "Pour éviter le gel du liquide",
+      "Il est moins coûteux que l'eau"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quel est l'intérêt de la position \"nuit\" du rétroviseur intérieur ?",
+    choices: [
+      "Améliorer la visibilité de nuit vers l'avant",
+      "Réduire la fatigue oculaire du conducteur",
+      "Éviter les reflets du soleil en journée",
+      "Ne pas être ébloui par les feux du véhicule suiveur"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'vehicule',
+    q: "Où peut-on trouver les pressions préconisées pour les pneumatiques ?",
+    choices: [
+      "Sur le tableau de bord uniquement",
+      "Sur une plaque sur une portière, dans la notice ou au niveau de la trappe à carburant",
+      "Dans le coffre du véhicule",
+      "Sur le capot moteur"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'qser',
+    q: "Comment détecter l'usure des essuie-glaces en circulation ?",
+    choices: [
+      "Quand ils font un bruit anormal",
+      "Quand ils s'arrêtent soudainement de fonctionner",
+      "En cas de pluie, lorsqu'ils laissent des traces sur le pare-brise",
+      "En vérifiant leur épaisseur chaque mois"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Qu'est-ce qu'une perte de connaissance ?",
+    choices: [
+      "La victime ne respire pas et son cœur s'est arrêté",
+      "La victime saigne abondamment et est agitée",
+      "La victime ne répond pas et ne réagit pas mais respire",
+      "La victime est en arrêt cardiaque"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "En cas de panne ou d'accident, quel autre accessoire de sécurité est obligatoire en plus du gilet de haute visibilité ?",
+    choices: [
+      "Un extincteur",
+      "Le triangle de pré-signalisation",
+      "Une lampe torche",
+      "Une trousse de premiers secours"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'vehicule',
+    q: "Quelle est la conséquence d'un niveau insuffisant du liquide de frein ?",
+    choices: [
+      "Une surchauffe du moteur",
+      "Une usure prématurée des pneumatiques",
+      "Une perte d'efficacité du freinage",
+      "Une panne du système électrique"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quels documents doit-on présenter (avec le certificat d'immatriculation) lors d'un contrôle par les forces de l'ordre ?",
+    choices: [
+      "Le carnet d'entretien et le permis de conduire",
+      "Le constat amiable et l'attestation d'assurance",
+      "La carte d'identité et le permis de conduire",
+      "L'attestation d'assurance et le permis de conduire"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'secours',
+    q: "Quels sont les numéros d'urgence à composer ?",
+    choices: [
+      "Le 17, le 15 et le 112",
+      "Le 18, le 15 et le 112",
+      "Le 18, le 17 et le 15",
+      "Le 15, le 17 et le 112"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'vehicule',
+    q: "Quel est le danger si l'on complète le niveau du liquide de refroidissement lorsque le moteur est chaud ?",
+    choices: [
+      "Un risque d'explosion du moteur",
+      "Un risque de panne électrique",
+      "Un risque de brûlure",
+      "Un risque de gel du circuit"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quelle est la conséquence d'une panne de dégivrage de la lunette arrière ?",
+    choices: [
+      "Une panne de l'essuie-glace arrière",
+      "Un risque de court-circuit",
+      "Une insuffisance ou une absence de visibilité vers l'arrière",
+      "Un blocage des portières arrière"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Hors autoroute, où doit être placé le triangle de pré-signalisation en cas de panne ou d'accident ?",
+    choices: [
+      "À environ 10 m de la panne ou de l'accident",
+      "À environ 50 m de la panne ou de l'accident",
+      "À environ 100 m de la panne ou de l'accident",
+      "À environ 30 m, ou avant un virage ou un sommet de côte"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'qser',
+    q: "Quelle est la signification d'un clignotement plus rapide que la normale ?",
+    choices: [
+      "Un problème de batterie",
+      "Non fonctionnement de l'une des ampoules",
+      "Un problème de fusible",
+      "Une surtension du circuit électrique"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'vehicule',
+    q: "Quelles sont les conditions à respecter pour contrôler le niveau d'huile moteur ?",
+    choices: [
+      "Moteur chaud, sur terrain plat",
+      "Moteur tournant au ralenti",
+      "Moteur froid et sur un terrain plat",
+      "Peu importe les conditions"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "À partir de quel taux d'alcoolémie est-on en infraction en période de permis probatoire ?",
+    choices: [
+      "0,5 g/l",
+      "0,8 g/l",
+      "0,4 g/l",
+      "0,2 g/l"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'qser',
+    q: "Dans quels cas doit-on utiliser les feux de détresse ?",
+    choices: [
+      "Par temps de brouillard ou de neige",
+      "En cas de panne, d'accident ou de ralentissement important",
+      "Seulement lors d'un accident grave",
+      "Quand on s'arrête temporairement sur l'accotement"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'vehicule',
+    q: "Quel est le principal risque d'un manque d'huile moteur ?",
+    choices: [
+      "Un risque d'incendie du moteur",
+      "Un risque de détérioration ou de casse du moteur",
+      "Une surconsommation de carburant",
+      "Une panne du système de refroidissement"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'vehicule',
+    q: "Qu'est-ce qui peut provoquer la décharge de la batterie, moteur éteint ?",
+    choices: [
+      "La chaleur excessive",
+      "Le froid hivernal",
+      "Les feux ou accessoires électriques en fonctionnement",
+      "Une fuite de liquide de frein"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'vehicule',
+    q: "Quelle est la conséquence d'une température trop élevée du liquide de refroidissement ?",
+    choices: [
+      "Une panne électrique du véhicule",
+      "Un gel du circuit de refroidissement",
+      "Une surchauffe ou une casse moteur",
+      "Une perte de puissance temporaire"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Comment arrêter une hémorragie ?",
+    choices: [
+      "En appliquant de la glace sur la plaie",
+      "En surélevant uniquement le membre blessé",
+      "En posant un bandage lâche sur la blessure",
+      "En appuyant fortement sur l'endroit qui saigne avec les doigts ou la paume, avec un tissu propre"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'qser',
+    q: "Quelle précaution prendre pour que les enfants installés à l'arrière ne puissent pas ouvrir leur portière depuis l'intérieur ?",
+    choices: [
+      "Mettre le verrouillage central",
+      "Demander aux enfants de ne pas toucher les portières",
+      "Actionner la sécurité enfant sur les deux portières arrière",
+      "Installer les enfants au centre de la banquette"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quelle est l'utilité des dispositifs réfléchissants sur un véhicule ?",
+    choices: [
+      "Décorer le véhicule",
+      "Indiquer le tonnage du véhicule",
+      "Rendre visible le véhicule la nuit",
+      "Signaler le sens de circulation"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "À quel moment peut-on mettre fin à un appel téléphonique avec les services de secours ?",
+    choices: [
+      "Quand on a donné toutes les informations nécessaires",
+      "Après 3 minutes de communication",
+      "Uniquement lorsque notre correspondant nous invite à le faire",
+      "Quand les secours arrivent sur les lieux"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Dans quels cas peut-on utiliser l'avertisseur sonore en agglomération ?",
+    choices: [
+      "Pour avertir un piéton inattentif",
+      "Pour signaler son mécontentement face à un autre conducteur",
+      "En cas de danger immédiat",
+      "Pour avertir lors d'un dépassement"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Par temps clair, à quelle distance les feux de position doivent-ils être visibles ?",
+    choices: [
+      "À 50 mètres",
+      "À 100 mètres",
+      "À 150 mètres",
+      "À 200 mètres"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quel est le risque de maintenir les feux de route lors d'un croisement avec d'autres usagers ?",
+    choices: [
+      "Une panne des feux",
+      "Un risque d'éblouissement des autres usagers",
+      "Une surconsommation d'électricité",
+      "Un risque de surchauffe des phares"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'qser',
+    q: "En cas d'accident, dans quel délai maximum doit-on transmettre le constat amiable à l'assureur ?",
+    choices: [
+      "24 heures",
+      "48 heures",
+      "5 jours",
+      "10 jours"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Utilise-t-on le triangle de pré-signalisation sur autoroute ?",
+    choices: [
+      "Oui, obligatoirement",
+      "Oui, mais seulement la nuit",
+      "Non",
+      "Oui, mais uniquement en cas d'accident grave"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quelle est la conséquence en cas de panne des feux de stop ?",
+    choices: [
+      "Une amende automatique",
+      "Un manque d'information pour les usagers suiveurs et un risque de collision",
+      "Un blocage du frein à main",
+      "Une panne électrique générale"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'qser',
+    q: "Peut-on utiliser les feux de brouillard arrière par forte pluie ?",
+    choices: [
+      "Oui, c'est recommandé par forte pluie",
+      "Non",
+      "Oui, mais seulement la nuit",
+      "Oui, si la visibilité est inférieure à 50 m"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'qser',
+    q: "Qu'est-ce que l'aquaplanage et quelle peut être sa conséquence ?",
+    choices: [
+      "Une panne du système de freinage ABS par temps de pluie",
+      "Un problème de direction assistée par temps de pluie",
+      "La présence d'un film d'eau entre le pneumatique et la chaussée, pouvant entraîner une perte de contrôle",
+      "Un problème de pneumatique sous-gonflé sur route mouillée"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Dans quelle situation doit-on désactiver l'airbag du passager avant ?",
+    choices: [
+      "Quand on transporte des bagages lourds en avant",
+      "Toujours lorsqu'un enfant voyage à l'avant",
+      "Lors du transport d'un enfant à l'avant dans un siège auto dos à la route",
+      "Jamais, car c'est dangereux de le désactiver"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quelles sont les conséquences d'un mauvais réglage des feux de croisement ?",
+    choices: [
+      "Une surconsommation électrique",
+      "Une usure prématurée des ampoules",
+      "Un déclenchement automatique des feux de route",
+      "Une mauvaise vision vers l'avant et un risque d'éblouissement des autres usagers"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'vehicule',
+    q: "À quelle fréquence est-il préconisé de vérifier la pression des pneus ?",
+    choices: [
+      "Chaque semaine",
+      "Tous les 6 mois",
+      "Chaque mois et avant chaque long trajet",
+      "Seulement lors du contrôle technique"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Quel comportement adopter face à une victime en arrêt cardiaque ?",
+    choices: [
+      "La placer en position latérale de sécurité et alerter les secours",
+      "Alerter les secours, pratiquer une réanimation cardio-pulmonaire et utiliser un DAE si possible",
+      "Lui faire boire de l'eau et attendre les secours",
+      "La couvrir et surveiller jusqu'à l'arrivée des secours"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'secours',
+    q: "Dans quel cas peut-on positionner une victime en Position Latérale de Sécurité (PLS) ?",
+    choices: [
+      "Si la victime est en arrêt cardiaque",
+      "Si la victime saigne abondamment",
+      "Si la victime ne répond pas, ne réagit pas et respire",
+      "Si la victime est consciente mais blessée"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Quels sont les signes d'un arrêt cardiaque ?",
+    choices: [
+      "La victime est consciente mais ne peut pas parler",
+      "La victime respire normalement mais ne réagit pas",
+      "La victime saigne et ne répond pas aux questions",
+      "La victime ne répond pas, ne réagit pas et ne respire pas ou présente une respiration anormale"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'secours',
+    q: "Pourquoi faut-il pratiquer immédiatement une réanimation cardio-pulmonaire sur une victime en arrêt cardiaque ?",
+    choices: [
+      "Pour stabiliser la pression artérielle",
+      "Pour éviter les lésions musculaires",
+      "Car les lésions du cerveau surviennent dès les premières minutes",
+      "Pour prévenir une hémorragie interne"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Qu'est-ce qu'un Défibrillateur Automatisé Externe (DAE) ?",
+    choices: [
+      "Un appareil pour mesurer la pression artérielle d'urgence",
+      "Un appareil qui peut permettre de rétablir une activité cardiaque normale à une victime en arrêt cardiaque",
+      "Un appareil uniquement réservé aux médecins",
+      "Un appareil pour pratiquer la ventilation artificielle"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'secours',
+    q: "Pourquoi l'alerte auprès des services de secours doit-elle être rapide et précise ?",
+    choices: [
+      "Pour respecter les procédures légales",
+      "Pour faciliter le travail administratif des secours",
+      "Pour permettre aux services de secours d'apporter les moyens adaptés aux victimes dans le délai le plus court",
+      "Pour obtenir une assistance juridique plus rapidement"
+    ],
+    correct: 2
+  },
+  /* ── QUESTIONS SUPPLÉMENTAIRES (toutes issues du document officiel) ── */
+  {
+    cat: 'qser',
+    q: "Quelles sont les précautions à prendre en cas d'installation d'un porte-vélo ?",
+    choices: [
+      "Réduire la vitesse maximale à 80 km/h",
+      "La plaque d'immatriculation et les feux doivent rester visibles",
+      "Utiliser uniquement des sangles homologuées",
+      "Le porte-vélo ne doit pas dépasser les rétroviseurs"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'qser',
+    q: "Dans quel(s) cas peut-on utiliser l'appel lumineux ?",
+    choices: [
+      "Uniquement pour signaler un dépassement",
+      "Pour klaxonner plus discrètement la nuit",
+      "Pour indiquer qu'on cède le passage",
+      "Pour avertir de son approche, en cas de danger ou à la place de l'avertisseur sonore"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'qser',
+    q: "Quels éléments complémentaires permettent un désembuage efficace du pare-brise ?",
+    choices: [
+      "Le chauffage des sièges et le recyclage de l'air",
+      "La climatisation uniquement",
+      "La commande de vitesse de ventilation, l'air chaud ou la climatisation",
+      "L'ouverture des vitres uniquement"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quelle est la solution en cas de panne de batterie pour démarrer le véhicule sans le déplacer ?",
+    choices: [
+      "Verser de l'eau distillée dans la batterie",
+      "Brancher une deuxième batterie en parallèle ou la remplacer",
+      "Appuyer à fond sur l'accélérateur tout en démarrant",
+      "Laisser le moteur chauffer pendant 30 minutes"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'qser',
+    q: "Quel est le risque de circuler avec un frein de parking mal desserré ?",
+    choices: [
+      "Un risque d'explosion des plaquettes de frein",
+      "Un risque de blocage de la direction",
+      "Une surchauffe du moteur",
+      "Une dégradation du système de freinage"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'qser',
+    q: "Comment désactiver rapidement le régulateur de vitesse sans toucher sa commande ?",
+    choices: [
+      "En coupant le contact",
+      "En actionnant le frein à main",
+      "En appuyant sur la pédale de frein ou d'embrayage",
+      "En changeant de vitesse"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quel peut être le risque de maintenir le recyclage de l'air de manière prolongée ?",
+    choices: [
+      "Une surchauffe du moteur",
+      "Un risque de mauvaise visibilité par l'apparition de buée sur les vitres",
+      "Une panne du climatiseur",
+      "Une consommation excessive de carburant"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'qser',
+    q: "Quel est le principal risque d'une absence de liquide lave-glace ?",
+    choices: [
+      "Un risque de gel du circuit de refroidissement",
+      "Une panne des essuie-glaces",
+      "Une mauvaise visibilité",
+      "Un endommagement du pare-brise"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quelle est l'utilité des feux diurnes ?",
+    choices: [
+      "Rendre le véhicule plus visible la nuit",
+      "Remplacer les feux de position par temps de pluie",
+      "Rendre le véhicule plus visible le jour",
+      "Signaler une situation d'urgence"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quelles sont les conséquences en cas de panne d'un feu de croisement ?",
+    choices: [
+      "Une mauvaise visibilité et le risque d'être confondu avec un deux-roues",
+      "Une surchauffe du système électrique",
+      "Un blocage du système d'allumage",
+      "Une panne automatique des feux de position"
+    ],
+    correct: 0
+  },
+  {
+    cat: 'qser',
+    q: "Quelle est l'utilité d'un limiteur de vitesse ?",
+    choices: [
+      "Maintenir automatiquement la vitesse conseillée sur autoroute",
+      "Alerter le conducteur en cas d'excès de vitesse",
+      "Réguler automatiquement la vitesse en descente",
+      "Ne pas dépasser la vitesse programmée par le conducteur"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'qser',
+    q: "Quelles sont les conséquences en cas de panne d'un feu de position arrière ?",
+    choices: [
+      "Une panne automatique des feux de croisement",
+      "Être mal vu et un risque de collision",
+      "Un blocage du compteur de vitesse",
+      "Un risque de surchauffe des ampoules"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'qser',
+    q: "Par temps de pluie, quelle commande actionner en plus de l'essuie-glace arrière pour améliorer la visibilité ?",
+    choices: [
+      "La ventilation intérieure vers l'arrière",
+      "Le dégivrage du pare-brise avant",
+      "Les feux de recul",
+      "La commande de désembuage ou dégivrage arrière"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'qser',
+    q: "Quelles sont les deux utilités des feux de recul ?",
+    choices: [
+      "Signaler un arrêt d'urgence et avertir les piétons",
+      "Éclairer la zone de recul la nuit et avertir les autres usagers de la manœuvre",
+      "Indiquer un changement de direction et améliorer la visibilité",
+      "Alerter les conducteurs proches et faciliter le stationnement"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'qser',
+    q: "Quelle est l'utilité d'un appui-tête correctement réglé ?",
+    choices: [
+      "Améliorer le confort de conduite sur long trajet",
+      "Permettre une meilleure visibilité vers l'arrière",
+      "Retenir le mouvement de la tête en cas de choc et limiter les blessures",
+      "Soutenir la nuque pendant les pauses"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quelle est la différence entre un voyant orange et un voyant rouge ?",
+    choices: [
+      "Le voyant orange signale une panne grave, le rouge une information normale",
+      "Les deux indiquent la même chose mais à des degrés différents",
+      "Le voyant rouge signale une anomalie ou un danger, l'orange un élément important à surveiller",
+      "Le voyant orange est pour le moteur, le rouge pour l'électricité"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "En roulant, quel est le risque d'une mauvaise fermeture du capot ?",
+    choices: [
+      "Une surchauffe du moteur par manque de ventilation",
+      "Un risque d'ouverture du capot pouvant entraîner un accident",
+      "Un déclenchement du système anti-vol",
+      "Une panne électrique due aux vibrations"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'qser',
+    q: "Pourquoi est-il important de bien régler son volant avant de conduire ?",
+    choices: [
+      "Pour améliorer l'esthétique de l'habitacle",
+      "Pour réduire la consommation de carburant",
+      "Pour le confort, l'accessibilité aux commandes, la visibilité du tableau de bord et l'efficacité des airbags",
+      "Pour augmenter la portée du klaxon"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quels sont les risques de circuler avec des objets posés sur la plage arrière ?",
+    choices: [
+      "Une mauvaise visibilité vers l'arrière et un risque de projection en cas de freinage brusque",
+      "Un risque de surchauffe du coffre",
+      "Un risque d'endommagement de la lunette arrière",
+      "Aucun risque si les objets sont légers"
+    ],
+    correct: 0
+  },
+  {
+    cat: 'qser',
+    q: "Pour un capot s'ouvrant depuis l'avant, quelle est l'utilité du dispositif de sécurité secondaire ?",
+    choices: [
+      "Protéger le moteur des chocs",
+      "Faciliter l'ouverture du capot depuis l'intérieur",
+      "Maintenir le capot ouvert lors des vérifications",
+      "Empêcher l'ouverture du capot en circulation en cas de mauvais verrouillage"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'qser',
+    q: "Lorsqu'on transporte un poids important dans le coffre, quelles précautions prendre concernant les pneumatiques et l'éclairage ?",
+    choices: [
+      "Diminuer la pression des pneus et éteindre les feux de croisement",
+      "N'apporter aucune modification particulière",
+      "Augmenter la pression des pneumatiques et régler la hauteur des feux avant",
+      "Augmenter uniquement la pression des pneus arrière"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Peut-on fixer tous les sièges enfant sur des attaches de type Isofix ?",
+    choices: [
+      "Oui, toutes les marques de sièges sont compatibles",
+      "Non, uniquement ceux compatibles avec ce type d'attache",
+      "Oui, si le siège pèse moins de 10 kg",
+      "Non, les attaches Isofix sont réservées aux sièges dos à la route"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'qser',
+    q: "Quelle est la principale conséquence d'un dispositif lave-glace défaillant ?",
+    choices: [
+      "Une panne des essuie-glaces",
+      "Un endommagement du système de chauffage",
+      "Une mauvaise visibilité due à l'impossibilité de nettoyer le pare-brise",
+      "Un risque de rayure du pare-brise"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'qser',
+    q: "Quel est le risque de circuler avec des balais d'essuie-glace défectueux ?",
+    choices: [
+      "Une panne électrique du véhicule",
+      "Une usure prématurée du pare-brise",
+      "Une mauvaise visibilité en cas d'intempéries",
+      "Un blocage du mécanisme d'essuie-glace"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Comment et pourquoi protéger une zone de danger en cas d'accident de la route ?",
+    choices: [
+      "En installant des cônes de signalisation autour de la zone",
+      "En se plaçant soi-même au milieu de la route pour dévier la circulation",
+      "En attendant l'arrivée des secours avant d'agir",
+      "En délimitant clairement et largement la zone de façon visible pour protéger les victimes et éviter un sur-accident"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'secours',
+    q: "Quels comportements adopter en cas de diffusion du signal d'alerte du SAIP ?",
+    choices: [
+      "Évacuer immédiatement la zone et ne pas téléphoner",
+      "Se mettre en sécurité, s'informer grâce aux médias et respecter les consignes des autorités",
+      "Appeler immédiatement le 15 pour obtenir des instructions",
+      "Se regrouper dans un lieu public et attendre les secours"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'secours',
+    q: "Comment est composé le signal d'alerte du SAIP diffusé par les sirènes ?",
+    choices: [
+      "Un signal continu de 3 minutes répété trois fois",
+      "Un signal intermittent d'une minute suivi d'une pause",
+      "Trois sonneries courtes suivies d'une longue",
+      "Le Signal National d'Alerte (variation sur trois cycles successifs) et le signal de fin d'alerte (continu)"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'secours',
+    q: "Sur autoroute, comment indiquer précisément les lieux d'un accident depuis un téléphone portable ?",
+    choices: [
+      "En décrivant les caractéristiques de la route et les panneaux proches",
+      "En envoyant une photo par MMS aux secours",
+      "En indiquant le numéro de l'autoroute, le sens de circulation et le point kilométrique",
+      "En indiquant la distance par rapport à la sortie la plus proche"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Comment vérifier la respiration d'une victime ?",
+    choices: [
+      "Prendre le pouls au niveau du poignet pendant 10 secondes",
+      "Regarder si le ventre et la poitrine se soulèvent et sentir de l'air à l'expiration",
+      "Placer une main sur le cœur pour sentir les battements",
+      "Poser l'oreille sur sa bouche pendant 30 secondes"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'secours',
+    q: "Si un dégagement d'urgence de la victime est nécessaire, où doit-elle être déplacée ?",
+    choices: [
+      "Le plus loin possible, au moins à 500 m du lieu de l'accident",
+      "Sur le trottoir ou l'accotement le plus proche",
+      "Dans un endroit suffisamment éloigné du danger et de ses conséquences",
+      "À l'intérieur d'un bâtiment à proximité"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Quels comportements adopter face à une victime inconsciente qui respire ?",
+    choices: [
+      "La laisser allongée sur le dos, lui élever les jambes et alerter les secours",
+      "Lui faire du bouche-à-bouche immédiatement",
+      "La placer en PLS, alerter les secours et surveiller sa respiration jusqu'à l'arrivée des secours",
+      "La ranimer par des tapotements dans le dos"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Quelles sont les conditions pour réaliser le dégagement d'urgence d'une victime ?",
+    choices: [
+      "La victime doit être inconsciente et le danger doit être passé",
+      "La victime doit être visible, facile à atteindre et rien ne doit gêner son dégagement",
+      "Il faut attendre l'arrivée des secours avant tout dégagement",
+      "Il faut être au moins deux personnes pour déplacer une victime"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'secours',
+    q: "Quelles sont les trois informations à transmettre aux services de secours lors de l'alerte ?",
+    choices: [
+      "Le nom et l'adresse de l'appelant, le type d'accident, les victimes potentielles",
+      "L'heure de l'accident, le nombre de victimes, le type de blessures",
+      "Le numéro de téléphone de l'appelant, la nature et la localisation précise du problème",
+      "L'identité des victimes, le lieu exact et le nombre de véhicules impliqués"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Par quels moyens doit être réalisée l'alerte des services de secours ?",
+    choices: [
+      "Uniquement par téléphone portable avec une application d'urgence",
+      "Par radio CB ou par signaux visuels",
+      "En envoyant quelqu'un chercher les secours",
+      "Par téléphone portable, à défaut par téléphone fixe ou borne d'appel d'urgence"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'secours',
+    q: "Quel est l'objectif du Signal d'Alerte et d'Information des Populations (SAIP) ?",
+    choices: [
+      "Informer la population des travaux et fermetures de routes",
+      "Signaler les exercices d'évacuation organisés par les autorités",
+      "Avertir la population d'un danger imminent ou qu'un événement grave est en train de se produire",
+      "Diffuser des messages d'urgence météorologique"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Comment est diffusée l'alerte émise par le SAIP ?",
+    choices: [
+      "Par les services de police et de gendarmerie uniquement",
+      "Grâce aux sirènes, aux médias (Radio France, France Télévision) et à l'application SAIP",
+      "Par SMS envoyés automatiquement sur tous les téléphones mobiles",
+      "Par les panneaux lumineux routiers et les haut-parleurs publics"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'secours',
+    q: "À partir de quel âge peut-on suivre une formation aux premiers secours ?",
+    choices: [
+      "À partir de 16 ans",
+      "À partir de 12 ans",
+      "À partir de 18 ans",
+      "À partir de 10 ans"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'secours',
+    q: "Lors d'un appel avec les services de secours, pourquoi attendre leur autorisation avant de raccrocher ?",
+    choices: [
+      "Pour s'assurer que l'appel a bien été enregistré",
+      "Pour que les secours puissent vérifier votre identité",
+      "Car ils peuvent conseiller ou guider dans la réalisation des gestes à faire jusqu'à l'arrivée des secours",
+      "Pour confirmer l'adresse exacte du lieu d'intervention"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Citez les trois manières d'évaluer l'état de conscience d'une victime.",
+    choices: [
+      "Vérifier la respiration, prendre le pouls, mesurer la pression artérielle",
+      "Poser des questions simples, secouer doucement les épaules, prendre la main en demandant un geste simple",
+      "Regarder si les yeux sont ouverts, vérifier les réflexes, mesurer la température",
+      "Appeler son nom, claquer dans les mains, lui pincer le bras"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'secours',
+    q: "Quels sont les risques pour une personne en perte de connaissance allongée sur le dos ?",
+    choices: [
+      "Des crampes musculaires et une déshydratation",
+      "Une chute de pression artérielle uniquement",
+      "L'arrêt respiratoire et l'arrêt cardiaque",
+      "Des risques limités si la personne respire normalement"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Qu'est-ce qu'un arrêt cardiaque ?",
+    choices: [
+      "Un malaise cardiaque causé par le stress ou l'effort physique",
+      "Le cœur ne fonctionne plus ou fonctionne d'une façon anarchique",
+      "Une forte douleur thoracique sans perte de connaissance",
+      "Un ralentissement temporaire du rythme cardiaque"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'secours',
+    q: "Qu'est-ce qu'une hémorragie ?",
+    choices: [
+      "Une ecchymose importante sous la peau",
+      "Une perte de sang mineure qui s'arrête rapidement",
+      "Une blessure superficielle avec saignement modéré",
+      "Une perte de sang prolongée qui ne s'arrête pas, imbibant un mouchoir en quelques secondes"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'secours',
+    q: "Quels sont les risques pour une personne victime d'une hémorragie non traitée ?",
+    choices: [
+      "Des vertiges temporaires et de la fatigue",
+      "Une détresse circulatoire ou un arrêt cardiaque",
+      "Un risque d'infection uniquement",
+      "Des douleurs intenses mais sans risque vital immédiat"
+    ],
+    correct: 1
+  },
+  {
+    cat: 'secours',
+    q: "L'utilisation d'un DAE sur une victime qui n'est pas en arrêt cardiaque présente-t-elle un risque ?",
+    choices: [
+      "Oui, cela peut provoquer un arrêt cardiaque",
+      "Oui, cela peut endommager le cœur de manière permanente",
+      "Oui, uniquement chez les personnes âgées ou les enfants",
+      "Non, car le défibrillateur se déclenche uniquement quand la victime est en arrêt cardiaque"
+    ],
+    correct: 3
+  },
+  {
+    cat: 'secours',
+    q: "Quel est le risque principal d'un arrêt cardiaque sans intervention des secours ?",
+    choices: [
+      "Un risque de paralysie permanente",
+      "Des séquelles cérébrales légères uniquement",
+      "La mort de la victime qui survient en quelques minutes",
+      "Un risque de coma prolongé mais récupérable"
+    ],
+    correct: 2
+  },
+  {
+    cat: 'secours',
+    q: "Pourquoi ne faut-il pas laisser une personne en perte de connaissance allongée sur le dos ?",
+    choices: [
+      "Car cela peut aggraver les blessures au dos",
+      "Car elle risque un étouffement par les liquides présents dans la gorge ou la chute de la langue en arrière",
+      "Car la circulation sanguine est moins bonne dans cette position",
+      "Car elle risque de se refroidir plus rapidement"
+    ],
+    correct: 1
+  }
 ];
-(function buildStars(){const bg=document.getElementById('stars-bg');for(let i=0;i<90;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2+0.5;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--lo:${(Math.random()*0.2+0.05).toFixed(2)};--hi:${(Math.random()*0.4+0.3).toFixed(2)};--dur:${(Math.random()*4+2).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s;`;bg.appendChild(s);}})();
-let state={idx:0,score:0,answered:false,history:[],shuffled:[]};
-function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-const CAT_LABELS={qser:'Sécurité routière',secours:'Premiers secours',vehicule:'Vérifications véhicule'};
-const CAT_CLASS={qser:'cat-qser',secours:'cat-secours',vehicule:'cat-vehicule'};
-const LETTERS=['A','B','C','D'];
-const screens={start:$('screen-start'),quiz:$('screen-quiz'),result:$('screen-result')};
-function $(id){return document.getElementById(id);}
-function showScreen(name){Object.values(screens).forEach(s=>s.classList.remove('active'));screens[name].classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
-function startQuiz(){state={idx:0,score:0,answered:false,history:[],shuffled:shuffle(QUESTIONS)};showScreen('quiz');renderQuestion();}
-function renderQuestion(){const q=state.shuffled[state.idx];state.answered=false;const pct=(state.idx/40)*100;$('progress-fill').style.width=pct+'%';$('q-counter').textContent=`Question ${state.idx+1} / 40`;$('score-live').textContent=`Score : ${state.score}`;const cb=$('cat-badge');cb.textContent=CAT_LABELS[q.cat];cb.className='cat-badge '+CAT_CLASS[q.cat];$('q-text').textContent=q.q;const ch=$('choices');ch.innerHTML='';q.choices.forEach((text,i)=>{const div=document.createElement('div');div.className='choice';div.innerHTML=`<div class="choice-letter">${LETTERS[i]}</div><div class="choice-text">${text}</div>`;div.addEventListener('click',()=>answer(i));ch.appendChild(div);});const fb=$('feedback');fb.className='feedback';fb.style.display='none';$('btn-next').classList.remove('show');const card=$('q-card');card.style.animation='none';requestAnimationFrame(()=>{card.style.animation='';});}
-function answer(chosen){if(state.answered)return;state.answered=true;const q=state.shuffled[state.idx];const ok=chosen===q.correct;if(ok)state.score++;const allChoices=$('choices').querySelectorAll('.choice');allChoices.forEach((el,i)=>{el.classList.add('locked');if(i===q.correct)el.classList.add('correct');if(i===chosen&&!ok)el.classList.add('wrong');});const fb=$('feedback');fb.style.display='';if(ok){fb.className='feedback show ok';$('fb-icon').textContent='✅';$('fb-body').innerHTML='<strong>Bonne réponse !</strong>';}else{fb.className='feedback show ko';$('fb-icon').textContent='❌';$('fb-body').innerHTML=`<strong>Mauvaise réponse.</strong> La bonne réponse était : <em>${q.choices[q.correct]}</em>`;}state.history.push({q:q.q,correct:q.choices[q.correct],ok});const bn=$('btn-next');bn.classList.add('show');bn.textContent=state.idx<39?'Question suivante →':'Voir mes résultats →';$('score-live').textContent=`Score : ${state.score}`;}
-function next(){state.idx++;if(state.idx>=40){showResult();return;}renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
-function showResult(){const pct=Math.round((state.score/40)*100);$('final-score-num').textContent=`${state.score}/40`;$('final-pct').textContent=`${pct} %`;$('stat-ok').textContent=state.score;$('stat-ko').textContent=40-state.score;$('stat-pct').textContent=pct+'%';let grade,msg,color;if(pct>=90){grade='⭐ Excellent !';msg='Bravo, tu maîtrises parfaitement le cours. Tu es prêt(e) pour samedi !';color='#22c55e';}else if(pct>=75){grade='👍 Très bien !';msg='Bon résultat ! Revois les quelques points manqués et tu seras au top.';color='#4a9eff';}else if(pct>=60){grade='📚 Bien, continue.';msg='Quelques lacunes à combler. Concentre-toi sur les réponses marquées en rouge.';color='#f59e0b';}else{grade='💪 À retravailler.';msg='Revois le cours et retente le quiz. Tu vas y arriver !';color='#ef4444';}$('result-grade').textContent=grade;$('result-grade').style.color=color;$('result-msg').textContent=msg;const arc=$('ring-arc');arc.style.stroke=color;const offset=376.99*(1-pct/100);setTimeout(()=>{arc.style.strokeDashoffset=offset;},100);$('review-list').innerHTML=state.history.map((h,i)=>`<div class="review-item ${h.ok?'ok':'ko'}"><div class="ri-q"><strong>Q${i+1}.</strong> ${h.q}</div><div class="ri-a">Bonne réponse : <span>${h.correct}</span></div></div>`).join('');showScreen('result');}
-$('review-toggle').addEventListener('click',()=>{const list=$('review-list');const toggle=$('review-toggle');const open=list.classList.toggle('open');toggle.textContent=open?'Masquer le détail ▲':'Voir le détail des réponses ▼';});
-$('btn-start').addEventListener('click',startQuiz);
-$('btn-next').addEventListener('click',next);
-$('btn-restart').addEventListener('click',startQuiz);
+
+/* ────────────────────────────────────────────────────────────────
+   STARS BACKGROUND
+──────────────────────────────────────────────────────────────── */
+(function buildStars() {
+  const bg = document.getElementById('stars-bg');
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2 + 0.5;
+    s.style.cssText = `
+      width:${sz}px; height:${sz}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --lo:${(Math.random()*0.2+0.05).toFixed(2)};
+      --hi:${(Math.random()*0.4+0.3).toFixed(2)};
+      --dur:${(Math.random()*4+2).toFixed(1)}s;
+      animation-delay:${(Math.random()*5).toFixed(1)}s;
+    `;
+    bg.appendChild(s);
+  }
+})();
+
+/* ────────────────────────────────────────────────────────────────
+   QUIZ STATE
+──────────────────────────────────────────────────────────────── */
+let state = { idx: 0, score: 0, answered: false, history: [], shuffled: [] };
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const CAT_LABELS = { qser: 'Sécurité routière', secours: 'Premiers secours', vehicule: 'Vérifications véhicule' };
+const CAT_CLASS  = { qser: 'cat-qser', secours: 'cat-secours', vehicule: 'cat-vehicule' };
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+/* ── DOM refs ── */
+const screens   = { start: $('screen-start'), quiz: $('screen-quiz'), result: $('screen-result') };
+const qCounter  = $('q-counter');
+const scoreLive = $('score-live');
+const progFill  = $('progress-fill');
+const catBadge  = $('cat-badge');
+const qText     = $('q-text');
+const choicesEl = $('choices');
+const feedback  = $('feedback');
+const fbIcon    = $('fb-icon');
+const fbBody    = $('fb-body');
+const btnNext   = $('btn-next');
+
+function $(id) { return document.getElementById(id); }
+
+/* ── SHOW SCREEN ── */
+function showScreen(name) {
+  Object.values(screens).forEach(s => s.classList.remove('active'));
+  screens[name].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── START ── */
+function startQuiz() {
+  state = { idx: 0, score: 0, answered: false, history: [], shuffled: shuffle(QUESTIONS).slice(0, 40) };
+  showScreen('quiz');
+  renderQuestion();
+}
+
+/* ── RENDER QUESTION ── */
+function renderQuestion() {
+  const q = state.shuffled[state.idx];
+  state.answered = false;
+
+  // progress
+  const pct = (state.idx / 40) * 100;
+  progFill.style.width = pct + '%';
+  qCounter.textContent  = `Question ${state.idx + 1} / 40`;
+  scoreLive.textContent = `Score : ${state.score}`;
+
+  // category
+  catBadge.textContent = CAT_LABELS[q.cat];
+  catBadge.className   = 'cat-badge ' + CAT_CLASS[q.cat];
+
+  // question
+  qText.textContent = q.q;
+
+  // choices
+  choicesEl.innerHTML = '';
+  q.choices.forEach((text, i) => {
+    const div = document.createElement('div');
+    div.className = 'choice';
+    div.innerHTML = `<div class="choice-letter">${LETTERS[i]}</div><div class="choice-text">${text}</div>`;
+    div.addEventListener('click', () => answer(i));
+    choicesEl.appendChild(div);
+  });
+
+  // reset feedback
+  feedback.className = 'feedback';
+  feedback.style.display = 'none';
+  btnNext.classList.remove('show');
+
+  // animate
+  const card = $('q-card');
+  card.style.animation = 'none';
+  requestAnimationFrame(() => { card.style.animation = ''; });
+}
+
+/* ── ANSWER ── */
+function answer(chosen) {
+  if (state.answered) return;
+  state.answered = true;
+
+  const q = state.shuffled[state.idx];
+  const ok = chosen === q.correct;
+  if (ok) state.score++;
+
+  // lock all choices
+  const allChoices = choicesEl.querySelectorAll('.choice');
+  allChoices.forEach((el, i) => {
+    el.classList.add('locked');
+    if (i === q.correct)  el.classList.add('correct');
+    if (i === chosen && !ok) el.classList.add('wrong');
+  });
+
+  // feedback
+  feedback.style.display = '';
+  if (ok) {
+    feedback.className = 'feedback show ok';
+    fbIcon.textContent = '✅';
+    fbBody.innerHTML   = '<strong>Bonne réponse !</strong>';
+  } else {
+    feedback.className = 'feedback show ko';
+    fbIcon.textContent = '❌';
+    fbBody.innerHTML   = `<strong>Mauvaise réponse.</strong> La bonne réponse était : <em>${q.choices[q.correct]}</em>`;
+  }
+
+  // record
+  state.history.push({ q: q.q, correct: q.choices[q.correct], ok });
+
+  // next button
+  btnNext.classList.add('show');
+  btnNext.textContent = state.idx < 39 ? 'Question suivante →' : 'Voir mes résultats →';
+  scoreLive.textContent = `Score : ${state.score}`;
+}
+
+/* ── NEXT ── */
+function next() {
+  state.idx++;
+  if (state.idx >= 40) { showResult(); return; }
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── SHOW RESULT ── */
+function showResult() {
+  const pct = Math.round((state.score / 40) * 100);
+
+  $('final-score-num').textContent = `${state.score}/40`;
+  $('final-pct').textContent       = `${pct} %`;
+  $('stat-ok').textContent  = state.score;
+  $('stat-ko').textContent  = 40 - state.score;
+  $('stat-pct').textContent = pct + '%';
+
+  // grade
+  let grade, msg, color;
+  if (pct >= 90)      { grade = '⭐ Excellent !';   msg = 'Bravo, tu maîtrises parfaitement le cours. Tu es prêt(e) pour samedi !';    color = '#22c55e'; }
+  else if (pct >= 75) { grade = '👍 Très bien !';   msg = 'Bon résultat ! Revois les quelques points manqués et tu seras au top.';       color = '#4a9eff'; }
+  else if (pct >= 60) { grade = '📚 Bien, continue.'; msg = 'Quelques lacunes à combler. Concentre-toi sur les réponses marquées en rouge.'; color = '#f59e0b'; }
+  else                { grade = '💪 À retravailler.'; msg = 'Revois le cours et retente le quiz. Tu vas y arriver !';                      color = '#ef4444'; }
+
+  $('result-grade').textContent = grade;
+  $('result-grade').style.color = color;
+  $('result-msg').textContent   = msg;
+
+  // ring animation
+  const arc = $('ring-arc');
+  arc.style.stroke = color;
+  const circumference = 376.99;
+  const offset = circumference * (1 - pct / 100);
+  setTimeout(() => { arc.style.strokeDashoffset = offset; }, 100);
+
+  // review list
+  const list = $('review-list');
+  list.innerHTML = state.history.map((h, i) =>
+    `<div class="review-item ${h.ok ? 'ok' : 'ko'}">
+      <div class="ri-q"><strong>Q${i+1}.</strong> ${h.q}</div>
+      <div class="ri-a">Bonne réponse : <span>${h.correct}</span></div>
+    </div>`
+  ).join('');
+
+  showScreen('result');
+}
+
+/* ── REVIEW TOGGLE ── */
+$('review-toggle').addEventListener('click', () => {
+  const list   = $('review-list');
+  const toggle = $('review-toggle');
+  const open   = list.classList.toggle('open');
+  toggle.textContent = open ? 'Masquer le détail ▲' : 'Voir le détail des réponses ▼';
+});
+
+/* ── EVENTS ── */
+$('btn-start').addEventListener('click', startQuiz);
+$('btn-next').addEventListener('click', next);
+$('btn-restart').addEventListener('click', startQuiz);
 </script>
 </body>
 </html>
